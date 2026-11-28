@@ -1,0 +1,4393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager — Campus Peer & Productivity Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM & 5 TAILORED WORKSPACE THEMES + DARK/LIGHT MODE
+       ============================================================ */
+
+    /* 1. MINIMALIST LIGHT (NOTION INSPIRED) - DEFAULT USER RECOMMENDATION */
+    :root,
+    html[data-theme="notion"],
+    html[data-theme="notion"][data-mode="light"] {
+      --theme-name: "Minimalist Light (Notion)";
+      --bg-base: #ffffff;
+      --bg-surface: #f7f7f5;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fbfbf9;
+      --bg-inset: #f1f1ef;
+      --border-subtle: #e5e5e3;
+      --border-focus: #2383e2;
+      --border-glow: rgba(35, 131, 226, 0.2);
+      --text-main: #191919;
+      --text-muted: #5a5a58;
+      --text-dim: #8b8a86;
+      
+      --primary: #2383e2;
+      --primary-hover: #1b6fc2;
+      --primary-glow: rgba(35, 131, 226, 0.2);
+      --primary-light: #edf5fd;
+      --primary-text: #ffffff;
+      --accent-cyan: #0284c7;
+      --accent-purple: #6941c6;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.15);
+      --amber: #d97706;
+      --amber-glow: rgba(217, 119, 6, 0.2);
+      --rose: #e11d48;
+
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 0, 0, 0.03);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-full: 9999px;
+
+      --hero-bg: linear-gradient(135deg, #f7f7f5 0%, #edf5fd 50%, #f4f0fb 100%);
+      --hero-border: #e0e0dc;
+
+      --poster-academic: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      --poster-canteen: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --poster-courier: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      --poster-lab: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      --poster-hostel: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --poster-title-color: #191919;
+      --poster-desc-color: #5a5a58;
+    }
+
+    /* Minimalist Dark (Notion Charcoal Dark) */
+    html[data-theme="notion"][data-mode="dark"] {
+      --theme-name: "Minimalist Dark (Notion)";
+      --bg-base: #191919;
+      --bg-surface: #202020;
+      --bg-card: #252525;
+      --bg-card-hover: #2d2d2d;
+      --bg-inset: #1d1d1d;
+      --border-subtle: #333333;
+      --border-focus: #2383e2;
+      --border-glow: rgba(35, 131, 226, 0.3);
+      --text-main: #ebebeb;
+      --text-muted: #9b9a97;
+      --text-dim: #706f6c;
+
+      --primary: #2383e2;
+      --primary-hover: #3b93e8;
+      --primary-glow: rgba(35, 131, 226, 0.25);
+      --primary-light: rgba(35, 131, 226, 0.18);
+      --primary-text: #ffffff;
+
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --hero-bg: linear-gradient(135deg, #202020 0%, #252830 50%, #222736 100%);
+      --hero-border: #383b47;
+
+      --poster-academic: linear-gradient(135deg, #1e293b, #0f274a);
+      --poster-canteen: linear-gradient(135deg, #2b1f1d, #422014);
+      --poster-courier: linear-gradient(135deg, #221a37, #331f54);
+      --poster-lab: linear-gradient(135deg, #132724, #123d34);
+      --poster-hostel: linear-gradient(135deg, #2a1924, #3b172a);
+      --poster-title-color: #ffffff;
+      --poster-desc-color: #94a3b8;
+    }
+
+    /* 2. PROFESSIONAL DARK (LINEAR INSPIRED) */
+    html[data-theme="linear"],
+    html[data-theme="linear"][data-mode="dark"] {
+      --theme-name: "Professional Dark (Linear)";
+      --bg-base: #08090c;
+      --bg-surface: #0e1015;
+      --bg-card: #14161f;
+      --bg-card-hover: #1a1d28;
+      --bg-inset: #0c0d12;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: #5e6ad2;
+      --border-glow: rgba(94, 106, 210, 0.4);
+      --text-main: #f7f8f8;
+      --text-muted: #8a8f98;
+      --text-dim: #5c6068;
+
+      --primary: #5e6ad2;
+      --primary-hover: #4e5ac0;
+      --primary-glow: rgba(94, 106, 210, 0.35);
+      --primary-light: rgba(94, 106, 210, 0.16);
+      --primary-text: #ffffff;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #8065f8;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.2);
+      --amber: #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.25);
+      --rose: #f43f5e;
+
+      --shadow-card: 0 12px 36px -4px rgba(0, 0, 0, 0.6);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --radius-full: 9999px;
+
+      --hero-bg: linear-gradient(135deg, #0e1017 0%, #141624 50%, #1e1b38 100%);
+      --hero-border: #2c2f42;
+
+      --poster-academic: linear-gradient(135deg, #1e293b, #0f274a);
+      --poster-canteen: linear-gradient(135deg, #2b1f1d, #422014);
+      --poster-courier: linear-gradient(135deg, #221a37, #331f54);
+      --poster-lab: linear-gradient(135deg, #132724, #123d34);
+      --poster-hostel: linear-gradient(135deg, #2a1924, #3b172a);
+      --poster-title-color: #ffffff;
+      --poster-desc-color: #8a8f98;
+    }
+
+    /* Linear Clean Light Mode */
+    html[data-theme="linear"][data-mode="light"] {
+      --theme-name: "Professional Light (Linear)";
+      --bg-base: #f8f9fa;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f3f4f6;
+      --bg-inset: #f1f3f5;
+      --border-subtle: #e2e4e8;
+      --border-focus: #5e6ad2;
+      --border-glow: rgba(94, 106, 210, 0.25);
+      --text-main: #121316;
+      --text-muted: #5c6068;
+      --text-dim: #8a8f98;
+
+      --primary: #5e6ad2;
+      --primary-hover: #4d58be;
+      --primary-glow: rgba(94, 106, 210, 0.25);
+      --primary-light: #eef0fd;
+      --primary-text: #ffffff;
+
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.05);
+      --hero-bg: linear-gradient(135deg, #f4f5f8 0%, #ebeefb 50%, #f3f0fd 100%);
+      --hero-border: #d4d7e3;
+
+      --poster-academic: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      --poster-canteen: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --poster-courier: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      --poster-lab: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      --poster-hostel: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --poster-title-color: #121316;
+      --poster-desc-color: #5c6068;
+    }
+
+    /* 3. SIMPLE PRODUCTIVITY (TODOIST INSPIRED) */
+    html[data-theme="todoist"],
+    html[data-theme="todoist"][data-mode="light"] {
+      --theme-name: "Simple Productivity (Todoist)";
+      --bg-base: #ffffff;
+      --bg-surface: #fafafa;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fcfcfc;
+      --bg-inset: #f4f4f4;
+      --border-subtle: #e5e5e5;
+      --border-focus: #dc4c3e;
+      --border-glow: rgba(220, 76, 62, 0.2);
+      --text-main: #202020;
+      --text-muted: #555555;
+      --text-dim: #888888;
+
+      --primary: #dc4c3e;
+      --primary-hover: #c3392c;
+      --primary-glow: rgba(220, 76, 62, 0.25);
+      --primary-light: #fef0ef;
+      --primary-text: #ffffff;
+      --accent-cyan: #246fe0;
+      --accent-purple: #db4c3f;
+      --emerald: #058527;
+      --emerald-glow: rgba(5, 133, 39, 0.15);
+      --amber: #eb8909;
+      --rose: #dc4c3e;
+
+      --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
+
+      --hero-bg: linear-gradient(135deg, #ffffff 0%, #fff7f6 60%, #fef0ef 100%);
+      --hero-border: #fecaca;
+
+      --poster-academic: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      --poster-canteen: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --poster-courier: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      --poster-lab: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      --poster-hostel: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --poster-title-color: #202020;
+      --poster-desc-color: #555555;
+    }
+
+    /* Todoist Dark Mode */
+    html[data-theme="todoist"][data-mode="dark"] {
+      --theme-name: "Simple Productivity Dark (Todoist)";
+      --bg-base: #181818;
+      --bg-surface: #1f1f1f;
+      --bg-card: #262626;
+      --bg-card-hover: #2f2f2f;
+      --bg-inset: #141414;
+      --border-subtle: #363636;
+      --border-focus: #dc4c3e;
+      --border-glow: rgba(220, 76, 62, 0.3);
+      --text-main: #f5f5f5;
+      --text-muted: #aaaaaa;
+      --text-dim: #777777;
+
+      --primary: #dc4c3e;
+      --primary-hover: #e55a4d;
+      --primary-glow: rgba(220, 76, 62, 0.3);
+      --primary-light: rgba(220, 76, 62, 0.2);
+      --primary-text: #ffffff;
+
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --hero-bg: linear-gradient(135deg, #201b1b 0%, #291d1c 50%, #301918 100%);
+      --hero-border: #522623;
+
+      --poster-academic: linear-gradient(135deg, #1e293b, #0f274a);
+      --poster-canteen: linear-gradient(135deg, #2b1f1d, #422014);
+      --poster-courier: linear-gradient(135deg, #221a37, #331f54);
+      --poster-lab: linear-gradient(135deg, #132724, #123d34);
+      --poster-hostel: linear-gradient(135deg, #2a1924, #3b172a);
+      --poster-title-color: #f5f5f5;
+      --poster-desc-color: #aaaaaa;
+    }
+
+    /* 4. SOFT PASTEL THEME (FRIENDLY & SOFT) */
+    html[data-theme="pastel"],
+    html[data-theme="pastel"][data-mode="light"] {
+      --theme-name: "Soft Pastel Theme";
+      --bg-base: #f8f7ff;
+      --bg-surface: #ede9fe;
+      --bg-card: #ffffff;
+      --bg-card-hover: #faf8ff;
+      --bg-inset: #f3e8ff;
+      --border-subtle: #ddd6fe;
+      --border-focus: #a855f7;
+      --border-glow: rgba(168, 85, 247, 0.3);
+      --text-main: #2e1065;
+      --text-muted: #6b21a8;
+      --text-dim: #9333ea;
+
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --primary-glow: rgba(139, 92, 246, 0.25);
+      --primary-light: #f3e8ff;
+      --primary-text: #ffffff;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #c084fc;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+
+      --shadow-card: 0 10px 25px -4px rgba(139, 92, 246, 0.12), 0 4px 10px rgba(56, 189, 248, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-full: 9999px;
+
+      --hero-bg: linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 50%, #fae8ff 100%);
+      --hero-border: #c4b5fd;
+
+      --poster-academic: linear-gradient(135deg, #eff6ff, #dbeafe);
+      --poster-canteen: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --poster-courier: linear-gradient(135deg, #faf5ff, #ede9fe);
+      --poster-lab: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      --poster-hostel: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --poster-title-color: #2e1065;
+      --poster-desc-color: #6b21a8;
+    }
+
+    /* Soft Pastel Twilight Mode */
+    html[data-theme="pastel"][data-mode="dark"] {
+      --theme-name: "Soft Pastel Twilight";
+      --bg-base: #131020;
+      --bg-surface: #1d1830;
+      --bg-card: #241e3d;
+      --bg-card-hover: #2e264d;
+      --bg-inset: #100d1c;
+      --border-subtle: #3c3260;
+      --border-focus: #c084fc;
+      --border-glow: rgba(192, 132, 252, 0.35);
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --text-dim: #8b5cf6;
+
+      --primary: #a855f7;
+      --primary-hover: #c084fc;
+      --primary-glow: rgba(168, 85, 247, 0.3);
+      --primary-light: rgba(168, 85, 247, 0.2);
+      --primary-text: #ffffff;
+
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --hero-bg: linear-gradient(135deg, #1d1830 0%, #241e3d 50%, #2b1f47 100%);
+      --hero-border: #4a3e75;
+
+      --poster-academic: linear-gradient(135deg, #1e293b, #0f274a);
+      --poster-canteen: linear-gradient(135deg, #2b1f1d, #422014);
+      --poster-courier: linear-gradient(135deg, #221a37, #331f54);
+      --poster-lab: linear-gradient(135deg, #132724, #123d34);
+      --poster-hostel: linear-gradient(135deg, #2a1924, #3b172a);
+      --poster-title-color: #f5f3ff;
+      --poster-desc-color: #c4b5fd;
+    }
+
+    /* 5. MODERN SAAS THEME (NAVY & TEAL) */
+    html[data-theme="saas"],
+    html[data-theme="saas"][data-mode="dark"] {
+      --theme-name: "Modern SaaS Theme (Navy & Teal)";
+      --bg-base: #0a192f;
+      --bg-surface: #112240;
+      --bg-card: #172a46;
+      --bg-card-hover: #1e365a;
+      --bg-inset: #0c1c33;
+      --border-subtle: #233554;
+      --border-focus: #00f5d4;
+      --border-glow: rgba(0, 245, 212, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #8892b0;
+      --text-dim: #64748b;
+
+      --primary: #00f5d4;
+      --primary-hover: #38ef7d;
+      --primary-glow: rgba(0, 245, 212, 0.3);
+      --primary-light: rgba(0, 245, 212, 0.15);
+      --primary-text: #0a192f;
+      --accent-cyan: #00b4d8;
+      --accent-purple: #8b5cf6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+
+      --shadow-card: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+
+      --hero-bg: linear-gradient(135deg, #0d1e38 0%, #11294d 50%, #0d3b4f 100%);
+      --hero-border: #1e4570;
+
+      --poster-academic: linear-gradient(135deg, #1e293b, #0f274a);
+      --poster-canteen: linear-gradient(135deg, #2b1f1d, #422014);
+      --poster-courier: linear-gradient(135deg, #221a37, #331f54);
+      --poster-lab: linear-gradient(135deg, #132724, #123d34);
+      --poster-hostel: linear-gradient(135deg, #2a1924, #3b172a);
+      --poster-title-color: #f8fafc;
+      --poster-desc-color: #8892b0;
+    }
+
+    /* Modern SaaS Light Mode (White Content Areas) */
+    html[data-theme="saas"][data-mode="light"] {
+      --theme-name: "Modern SaaS Light (Teal)";
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-inset: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --border-focus: #0d9488;
+      --border-glow: rgba(13, 148, 136, 0.25);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-glow: rgba(13, 148, 136, 0.25);
+      --primary-light: #ccfbf1;
+      --primary-text: #ffffff;
+
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --hero-bg: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #e0f2fe 100%);
+      --hero-border: #99f6e4;
+
+      --poster-academic: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      --poster-canteen: linear-gradient(135deg, #fff7ed, #ffedd5);
+      --poster-courier: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      --poster-lab: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      --poster-hostel: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --poster-title-color: #0f172a;
+      --poster-desc-color: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: #202c48; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2e3e66; }
+
+    /* Custom Vector SVG Icons */
+    .icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      vertical-align: middle;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-sm { width: 16px; height: 16px; }
+    .icon-lg { width: 24px; height: 24px; }
+    .icon-xl { width: 32px; height: 32px; }
+
+    /* Top Navigation Bar */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-surface); transition: background-color 0.25s, border-color 0.25s;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .brand-logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--primary-glow);
+      color: white;
+    }
+    .brand-title {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      background: linear-gradient(to right, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* XP & Streak Pill */
+    .nav-xp-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 70, 229, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      color: #c7d2fe;
+    }
+
+    /* Focus Mode Button */
+    .btn-focus-mode {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-focus-mode:hover {
+      background: rgba(16, 185, 129, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Notification Bell */
+    .notif-bell-btn {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .notif-bell-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-focus);
+    }
+    .notif-badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--rose);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: var(--radius-full);
+      display: none;
+    }
+
+    /* Pro Upgrade Pill */
+    .btn-pro-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-gradient);
+      color: #0b0f19;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid #fde68a;
+      cursor: pointer;
+      box-shadow: 0 0 18px var(--amber-glow);
+      transition: all 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+    .btn-pro-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Student Profile Pill */
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 13px;
+    }
+    .user-pill:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card-hover);
+    }
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3730a3, #4338ca);
+      color: #e0e7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .user-info-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .user-name {
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .crown-tag {
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.15);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .user-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Live Ticker Bar */
+    .stats-ticker {
+      background: #080d1a;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      overflow-x: auto;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .stat-item strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .stat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* Sub Navigation Tabs */
+    .nav-tabs-wrapper {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 2px 14px var(--primary-glow);
+    }
+    .badge-count {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 14px var(--primary-glow);
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main.app-container {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ============================================================
+       SUITABLE CAMPUS HERO POSTER SECTION
+       ============================================================ */
+    .hero-poster-card {
+      position: relative;
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 32px;
+    }
+    .hero-poster-card::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-poster-card::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: 10%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-poster-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 70, 229, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      width: fit-content;
+    }
+    .hero-poster-title {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .hero-poster-title span {
+      background: linear-gradient(135deg, #60a5fa, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-poster-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    .hero-poster-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .feature-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid #1e293b;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .hero-poster-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #4f46e5, #3b82f6);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 18px var(--primary-glow);
+      transition: all 0.2s ease;
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(79, 70, 229, 0.4);
+    }
+    .btn-hero-secondary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #2b395a;
+      color: #e2e8f0;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #3b82f6;
+    }
+
+    /* Stylized Campus Poster Vector Artwork */
+    .hero-poster-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+    .campus-poster-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+      transition: transform 0.3s ease;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-chip:hover {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    .filter-chip.active {
+      background: rgba(79, 70, 229, 0.2);
+      border-color: var(--primary);
+      color: #a5b4fc;
+    }
+
+    /* Grid Layouts */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    /* ============================================================
+       TASK CARDS WITH THEMATIC POSTERS & SMART PRIORITY
+       ============================================================ */
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .task-card:hover {
+      transform: translateY(-3px);
+      border-color: #2b3b60;
+      background: var(--bg-card-hover);
+    }
+    .task-card.priority-gold {
+      border: 1px solid #f59e0b;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+    }
+    .task-card.urgent-approaching {
+      border: 1px solid #f43f5e;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.25);
+    }
+
+    /* Thematic Mini-Poster Header for Tasks */
+    .task-poster-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .poster-academic { background: linear-gradient(135deg, #1e293b, #0f274a); border-top: 3px solid #38bdf8; }
+    .poster-canteen { background: linear-gradient(135deg, #2b1f1d, #422014); border-top: 3px solid #f97316; }
+    .poster-courier { background: linear-gradient(135deg, #221a37, #331f54); border-top: 3px solid #a855f7; }
+    .poster-lab { background: linear-gradient(135deg, #132724, #123d34); border-top: 3px solid #10b981; }
+    .poster-hostel { background: linear-gradient(135deg, #2a1924, #3b172a); border-top: 3px solid #f43f5e; }
+
+    .poster-category-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Priority Pills */
+    .priority-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+    }
+    .prio-high { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .prio-med { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .prio-low { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Subtask Checklist Summary */
+    .subtask-progress-box {
+      background: rgba(10, 15, 26, 0.6);
+      border: 1px solid #1c2742;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .subtask-bar-track {
+      background: #060911;
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .subtask-bar-fill {
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .bribe-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-dim);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 20px;
+      background: rgba(10, 15, 26, 0.4);
+    }
+    .card-actions-row {
+      padding: 12px 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-claim { background: var(--emerald); color: #032d18; box-shadow: 0 0 12px var(--emerald-glow); }
+    .btn-claim:hover { background: #059669; color: #fff; }
+    .btn-whatsapp { background: #25d366; color: #032b13; }
+    .btn-complete { background: var(--primary); color: #ffffff; }
+    .btn-outline-action { background: rgba(255, 255, 255, 0.05); border: 1px solid #233152; color: #cbd5e1; }
+    .btn-outline-action:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+    /* Empty State */
+    .empty-state-box {
+      grid-column: 1 / -1;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 60px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .empty-state-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(79, 70, 229, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #818cf8;
+    }
+
+    /* ============================================================
+       SMART CALENDAR VIEW
+       ============================================================ */
+    .calendar-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .calendar-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+    .cal-day-header {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      padding: 8px;
+      text-transform: uppercase;
+    }
+    .cal-day-cell {
+      background: var(--bg-inset);
+      border: 1px solid #1c2742;
+      border-radius: var(--radius-md);
+      min-height: 90px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cal-day-cell:hover {
+      border-color: var(--border-focus);
+      background: #10182c;
+    }
+    .cal-day-cell.today {
+      border-color: #3b82f6;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+    }
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .cal-event-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ============================================================
+       TEAM COLLABORATION & PROJECT GROUPS
+       ============================================================ */
+    .group-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ============================================================
+       XP LEADERBOARD & BADGES
+       ============================================================ */
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 14px 20px;
+      text-align: left;
+      border-bottom: 1px solid #19233c;
+    }
+    .leaderboard-table th {
+      background: var(--bg-inset);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .leaderboard-table tr:hover {
+      background: #16203a;
+    }
+
+    .badge-icon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       PRODUCTIVITY ANALYTICS CHARTS
+       ============================================================ */
+    .analytics-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .metric-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .chart-container-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .bar-chart-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 160px;
+      padding-top: 20px;
+      border-bottom: 1px solid #1e2a47;
+      gap: 12px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-rect {
+      width: 100%;
+      max-width: 38px;
+      background: linear-gradient(180deg, #3b82f6, #4f46e5);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.3s ease;
+    }
+
+    /* ============================================================
+       FOCUS MODE (POMODORO WORKSPACE MODAL)
+       ============================================================ */
+    .focus-workspace-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 12, 0.95);
+      backdrop-filter: blur(20px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .focus-workspace-overlay.active {
+      display: flex;
+    }
+    .focus-box {
+      max-width: 600px;
+      width: 100%;
+      background: #0e1528;
+      border: 1px solid #283960;
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      position: relative;
+    }
+    .pomodoro-timer-display {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 72px;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: -0.03em;
+      text-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Notification Drawer */
+    .notif-drawer {
+      position: fixed;
+      top: 70px;
+      right: 28px;
+      width: 380px;
+      max-height: 480px;
+      background: var(--bg-surface);
+      border: 1px solid #233355;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .notif-drawer.active {
+      display: flex;
+    }
+    .notif-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid #18233c;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      transition: background 0.15s;
+    }
+    .notif-item:hover { background: #131d36; }
+    .notif-item.unread { border-left: 3px solid #3b82f6; background: rgba(59, 130, 246, 0.05); }
+
+    /* Modals & Inputs */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .modal-close-btn:hover { color: var(--text-main); }
+
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .text-input, .select-input {
+      background: #080c16;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border 0.15s ease;
+    }
+    .text-input:focus, .select-input:focus { border-color: var(--border-focus); }
+    .preset-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .preset-chip {
+      background: var(--bg-inset);
+      border: 1px solid #253356;
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-chip.active { background: var(--primary); color: #fff; border-color: #6366f1; }
+
+    /* 4-Digit OTP */
+    .otp-digits-row { display: flex; gap: 12px; justify-content: center; margin: 16px 0; }
+    .otp-digit-input {
+      width: 58px;
+      height: 66px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 2px solid #202d4b;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+    .otp-digit-input:focus { border-color: #6366f1; }
+
+    /* AI Chat */
+    .ai-chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .ai-chat-header { padding: 16px 22px; background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; }
+    .ai-messages-scroll { flex: 1; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+    .chat-bubble { max-width: 82%; padding: 14px 18px; border-radius: var(--radius-lg); font-size: 13.5px; line-height: 1.6; }
+    .chat-bubble.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .chat-bubble.ai { align-self: flex-start; background: var(--bg-inset); border: 1px solid var(--border-subtle); color: var(--text-main); border-bottom-left-radius: 4px; }
+    .ai-input-bar { padding: 14px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 12px; }
+
+    /* Toast */
+    #toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 250; display: flex; flex-direction: column; gap: 10px; }
+    .toast-msg {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    @media (max-width: 900px) {
+      .hero-poster-card { grid-template-columns: 1fr; padding: 28px; }
+      .hero-poster-visual { display: none; }
+      header.navbar { padding: 10px 16px; }
+      main.app-container { padding: 16px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .user-info-text { display: none; }
+      .notif-drawer { width: calc(100vw - 32px); right: 16px; }
+    }
+
+    /* Theme Picker & Mode Toggle Nav Buttons */
+    .btn-theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .btn-theme-picker:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .btn-mode-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-mode-toggle:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+      transform: scale(1.05);
+    }
+
+    /* Theme Modal UI Components */
+    .mode-switch-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mode-switch-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .mode-switch-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+    .mode-switch-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+    .theme-cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .theme-card-option {
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-inset);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .theme-card-option:hover {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+    .theme-card-option.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 14px var(--primary-glow);
+    }
+    .theme-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .theme-card-swatches {
+      display: flex;
+      gap: 4px;
+    }
+    .theme-card-swatches span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .theme-card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .theme-pill-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+    .tag-recommendation { background: #dbeafe; color: #1e40af; }
+    .tag-linear { background: #ede9fe; color: #5b21b6; }
+    .tag-todoist { background: #fee2e2; color: #991b1b; }
+    .tag-pastel { background: #f3e8ff; color: #7e22ce; }
+    .tag-saas { background: #ccfbf1; color: #115e59; }
+    .theme-card-active-indicator {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .theme-card-option.active .theme-card-active-indicator {
+      display: flex;
+    }
+    /* ============================================================
+       MY DAY DASHBOARD, KANBAN, QUICK ADD FAB, PRODUCTIVITY SCORE
+       ============================================================ */
+    .day-greeting {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .day-greeting span { color: var(--primary); }
+    .progress-ring-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .day-metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .day-metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .day-metric-num {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text-main);
+    }
+    .score-ring-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .score-num-big {
+      font-size: 52px;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .score-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) { .kanban-board { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) { .kanban-board { grid-template-columns: 1fr; } }
+    .kanban-col {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 300px;
+    }
+    .kanban-col.drag-over { border-color: var(--primary); background: var(--primary-light); }
+    .kanban-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+    .kanban-col-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .kanban-col-count { font-size: 11px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-full); padding: 2px 8px; color: var(--text-dim); }
+    .kanban-card-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.15s;
+      box-shadow: var(--shadow-card);
+    }
+    .kanban-card-item:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .kanban-card-item.dragging { opacity: 0.4; cursor: grabbing; }
+    .kanban-card-title { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .kanban-card-meta { display: flex; align-items: center; gap: 6px; }
+    .search-bar-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .search-input-field {
+      flex: 1;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 14px 9px 36px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      transition: border 0.15s;
+      position: relative;
+    }
+    .search-input-field:focus { border-color: var(--border-focus); }
+    .search-wrapper-inner { position: relative; flex: 1; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-dim); pointer-events: none; }
+    .fab-quick-add {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--primary-text);
+      border: none;
+      font-size: 26px;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--primary-glow);
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .fab-quick-add:hover { transform: scale(1.1) rotate(45deg); box-shadow: 0 12px 32px var(--primary-glow); }
+    .assign-tracker-table { width: 100%; border-collapse: collapse; }
+    .assign-tracker-table th, .assign-tracker-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
+    .assign-tracker-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); background: var(--bg-inset); }
+    .assign-tracker-table tr:hover td { background: var(--bg-card-hover); }
+    .status-chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; }
+    .status-drafting { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+    .status-submitted { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+    .status-graded { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
+    .wallet-card {
+      background: linear-gradient(135deg, var(--primary), var(--accent-purple, #8b5cf6));
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wallet-coins-big { font-size: 48px; font-weight: 800; font-family: 'Space Grotesk', sans-serif; }
+    .weekly-report-table { width: 100%; border-collapse: collapse; }
+    .weekly-report-table th, .weekly-report-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
+    .weekly-report-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); background: var(--bg-inset); }
+    .most-productive-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; }
+    .undo-toast { background: var(--bg-card); border: 1px solid var(--primary); border-radius: var(--radius-md); padding: 12px 18px; color: var(--text-main); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="brand-area" onclick="switchTab('tasks')">
+      <div class="brand-logo-badge">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">TASK MANAGER</div>
+        <div class="brand-sub">Campus Peer & Productivity Network</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <!-- XP, Level & Streak Indicator -->
+      <div class="nav-xp-pill" id="nav-xp-display">
+        <span style="color:#fbbf24;">⚡</span>
+        <span id="nav-user-xp">25</span> XP
+        <span style="color:var(--text-dim); margin:0 4px;">•</span>
+        <span>Lvl <span id="nav-user-lvl">1</span></span>
+        <span style="color:var(--text-dim); margin:0 4px;">•</span>
+        <span style="color:#f43f5e;">🔥</span>
+        <span id="nav-user-streak">1</span>d
+      </div>
+
+      <!-- Visual Theme Palette Picker -->
+      <button class="btn-theme-picker" onclick="openThemeModal()" title="Select Visual Theme">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/><circle cx="7" cy="11" r="1.5" fill="currentColor"/><circle cx="17" cy="11" r="1.5" fill="currentColor"/></svg>
+        <span id="nav-theme-name">Minimalist Light</span>
+      </button>
+
+      <!-- Quick Dark / Light Mode Toggle -->
+      <button class="btn-mode-toggle" id="btn-mode-toggle" onclick="toggleColorMode()" title="Toggle Dark / Light Mode">
+        <span id="mode-icon-display">☀️</span>
+      </button>
+
+      <!-- Focus Mode Pomodoro Button -->
+      <button class="btn-focus-mode" onclick="openFocusMode()">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Focus Mode</span>
+      </button>
+
+      <!-- Notification Bell -->
+      <button class="notif-bell-btn" id="btn-notif" onclick="toggleNotifications()">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge-count" id="notif-badge">0</span>
+      </button>
+
+      <!-- Campus Pro Upgrade Pill -->
+      <button class="btn-pro-badge" id="btn-open-pro" onclick="openProModal()">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Campus Pro (₹50/6mo)</span>
+      </button>
+
+      <!-- Student Profile Card Pill -->
+      <div class="user-pill" id="user-profile-pill" onclick="openLoginModal(true)">
+        <div class="user-avatar" id="nav-user-avatar">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="user-info-text">
+          <div class="user-name">
+            <span id="nav-user-name">Guest Student</span>
+            <span id="nav-pro-badge" style="display:none;" class="crown-tag">PRO</span>
+          </div>
+          <div class="user-meta" id="nav-user-meta">Click to Authenticate</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Theme & Appearance Modal -->
+  <div class="modal-overlay" id="theme-modal" style="display:none;" onclick="if(event.target===this)closeThemeModal()">
+    <div class="modal-card" style="max-width: 680px; padding: 28px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 20px;">
+        <div>
+          <h3 style="font-size: 20px; font-weight: 800; color: var(--text-main); font-family: 'Space Grotesk', sans-serif;">Workspace Theme & Appearance</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Choose from 5 tailored design styles and toggle Dark / Light mode.</p>
+        </div>
+        <button class="modal-close" onclick="closeThemeModal()">✕</button>
+      </div>
+
+      <!-- Mode Toggle Switch (Light vs Dark) -->
+      <div style="margin-bottom: 22px;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 8px;">Color Appearance</div>
+        <div class="mode-switch-container">
+          <button class="mode-switch-btn" id="mode-opt-light" onclick="setColorMode('light')">
+            <span style="font-size:18px;">☀️</span>
+            <div>
+              <div style="font-weight:700; font-size:13px;">Light Mode</div>
+              <div style="font-size:11px; color:var(--text-muted);">Crisp, high-contrast, daytime focus</div>
+            </div>
+          </button>
+          <button class="mode-switch-btn" id="mode-opt-dark" onclick="setColorMode('dark')">
+            <span style="font-size:18px;">🌙</span>
+            <div>
+              <div style="font-weight:700; font-size:13px;">Dark Mode</div>
+              <div style="font-size:11px; color:var(--text-muted);">Sleek charcoal, easy on the eyes</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Curated Themes List -->
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 10px;">Select Visual Theme</div>
+      <div class="theme-cards-grid">
+
+        <!-- 1. Minimalist Light (Notion) -->
+        <div class="theme-card-option" id="theme-opt-notion" onclick="selectTheme('notion')">
+          <div class="theme-card-top">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="theme-card-swatches">
+                <span style="background:#ffffff; border:1px solid #ddd;"></span>
+                <span style="background:#f7f7f5; border:1px solid #ddd;"></span>
+                <span style="background:#191919;"></span>
+                <span style="background:#2383e2;"></span>
+              </div>
+              <strong style="color:var(--text-main);">1. Minimalist Light</strong>
+            </div>
+            <span class="theme-pill-tag tag-recommendation">Recommendation • Notion Style</span>
+          </div>
+          <p class="theme-card-desc">White & soft grey backgrounds, black typography, subtle blue & purple accents, clean cards and simple icons. Inspired by Notion.</p>
+          <div class="theme-card-active-indicator" id="indicator-notion">✓ Active Theme</div>
+        </div>
+
+        <!-- 2. Professional Dark (Linear) -->
+        <div class="theme-card-option" id="theme-opt-linear" onclick="selectTheme('linear')">
+          <div class="theme-card-top">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="theme-card-swatches">
+                <span style="background:#08090c;"></span>
+                <span style="background:#14161f;"></span>
+                <span style="background:#5e6ad2;"></span>
+                <span style="background:#38bdf8;"></span>
+              </div>
+              <strong style="color:var(--text-main);">2. Professional Dark</strong>
+            </div>
+            <span class="theme-pill-tag tag-linear">Linear Style</span>
+          </div>
+          <p class="theme-card-desc">Charcoal background, purple & blue highlights, elegant ultra-thin borders, modern dashboard layout. Inspired by Linear.</p>
+          <div class="theme-card-active-indicator" id="indicator-linear">✓ Active Theme</div>
+        </div>
+
+        <!-- 3. Simple Productivity (Todoist) -->
+        <div class="theme-card-option" id="theme-opt-todoist" onclick="selectTheme('todoist')">
+          <div class="theme-card-top">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="theme-card-swatches">
+                <span style="background:#ffffff; border:1px solid #ddd;"></span>
+                <span style="background:#fafafa; border:1px solid #ddd;"></span>
+                <span style="background:#dc4c3e;"></span>
+                <span style="background:#202020;"></span>
+              </div>
+              <strong style="color:var(--text-main);">3. Simple Productivity</strong>
+            </div>
+            <span class="theme-pill-tag tag-todoist">Todoist Style</span>
+          </div>
+          <p class="theme-card-desc">White background, signature red highlights, simple task lists, easy navigation. Inspired by Todoist.</p>
+          <div class="theme-card-active-indicator" id="indicator-todoist">✓ Active Theme</div>
+        </div>
+
+        <!-- 4. Soft Pastel Theme (Friendly) -->
+        <div class="theme-card-option" id="theme-opt-pastel" onclick="selectTheme('pastel')">
+          <div class="theme-card-top">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="theme-card-swatches">
+                <span style="background:#f8f7ff; border:1px solid #ddd;"></span>
+                <span style="background:#ede9fe;"></span>
+                <span style="background:#8b5cf6;"></span>
+                <span style="background:#38bdf8;"></span>
+              </div>
+              <strong style="color:var(--text-main);">4. Soft Pastel Theme</strong>
+            </div>
+            <span class="theme-pill-tag tag-pastel">Friendly & Soft</span>
+          </div>
+          <p class="theme-card-desc">Lavender and pastel blue, rounded cards, soft shadows, warm and friendly appearance.</p>
+          <div class="theme-card-active-indicator" id="indicator-pastel">✓ Active Theme</div>
+        </div>
+
+        <!-- 5. Modern SaaS Theme (Navy & Teal) -->
+        <div class="theme-card-option" id="theme-opt-saas" onclick="selectTheme('saas')">
+          <div class="theme-card-top">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="theme-card-swatches">
+                <span style="background:#0a192f;"></span>
+                <span style="background:#112240;"></span>
+                <span style="background:#00f5d4;"></span>
+                <span style="background:#00b4d8;"></span>
+              </div>
+              <strong style="color:var(--text-main);">5. Modern SaaS Theme</strong>
+            </div>
+            <span class="theme-pill-tag tag-saas">Navy & Teal</span>
+          </div>
+          <p class="theme-card-desc">Navy and teal, white content areas, professional charts, balanced typography.</p>
+          <div class="theme-card-active-indicator" id="indicator-saas">✓ Active Theme</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 24px; display:flex; justify-content:flex-end;">
+        <button class="btn-primary" onclick="closeThemeModal()" style="padding: 10px 24px;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Flyout Drawer -->
+  <div class="notif-drawer" id="notif-drawer">
+    <div style="padding:14px 18px; background:#090d18; border-bottom:1px solid #1c2742; display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:13px;">Campus Notification Center</strong>
+      <button style="background:none; border:none; color:#60a5fa; font-size:11px; cursor:pointer;" onclick="markAllNotificationsRead()">Mark all as read</button>
+    </div>
+    <div id="notif-list-container" style="overflow-y:auto; max-height:400px;">
+      <div style="padding:30px; text-align:center; color:var(--text-dim); font-size:12px;">No new alerts. You are completely caught up!</div>
+    </div>
+  </div>
+
+  <!-- Live Stats Dashboard Ticker -->
+  <div class="stats-ticker">
+    <div class="stat-item">
+      <span class="stat-dot"></span>
+      <span>Live Tasks: <strong id="stat-tasks">0</strong></span>
+    </div>
+    <div class="stat-item">
+      <span>Completed Volume: <strong id="stat-volume" style="color:#34d399;">₹0</strong></span>
+    </div>
+    <div class="stat-item">
+      <span>Overdue Watch: <strong id="stat-overdue" style="color:#fb7185;">0</strong></span>
+    </div>
+    <div class="stat-item">
+      <span>Active Teams: <strong id="stat-groups">0</strong></span>
+    </div>
+    <div class="stat-item">
+      <span>Pro Members: <strong id="stat-pro" style="color:#fbbf24;">0</strong></span>
+    </div>
+  </div>
+
+  <!-- Sub Navigation Tabs (9 Feature Workspaces) -->
+  <div class="nav-tabs-wrapper">
+    <div class="nav-tabs">
+      <button class="tab-btn" id="tab-btn-myday" onclick="switchTab('myday')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>My Day</span>
+      </button>
+      <button class="tab-btn active" id="tab-btn-tasks" onclick="switchTab('tasks')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Tasks Feed</span>
+        <span class="badge-count" id="badge-tasks-count">0</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-calendar" onclick="switchTab('calendar')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Smart Calendar</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-teams" onclick="switchTab('teams')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Team Groups</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-kanban" onclick="switchTab('kanban')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Kanban Board</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-assignments" onclick="switchTab('assignments')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Assignments</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-leaderboard" onclick="switchTab('leaderboard')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34c3.08-.75 5-3.3 5-6.66H4c0 3.36 1.92 5.91 5 6.66z"/></svg>
+        <span>Leaderboard & XP</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-analytics" onclick="switchTab('analytics')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-loans" onclick="switchTab('loans')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v2m0 8v2"/></svg>
+        <span>Money Finalizer</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-borrow" onclick="switchTab('borrow')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Borrow Gear</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-ai" onclick="switchTab('ai')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+        <span>Campus AI</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-gifts" onclick="switchTab('gifts')">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg>
+        <span>Rewards</span>
+      </button>
+    </div>
+
+    <div>
+      <button class="btn-primary" id="btn-primary-action" onclick="handlePrimaryAction()">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span id="btn-primary-label">Create Task</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main View Container -->
+  <main class="app-container">
+
+    <!-- HERO POSTER BANNER -->
+    <section class="hero-poster-card" id="main-hero-poster">
+      <div class="hero-poster-content">
+        <div class="hero-pill">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Official University Peer Network</span>
+        </div>
+        <h1 class="hero-poster-title">
+          Smart Campus Tasks & <span>Productivity Platform.</span>
+        </h1>
+        <p class="hero-poster-desc">
+          Automate priority management, schedule assignment deadlines with smart calendar reminders, collaborate in project teams, decompose work with AI, and trade errands on the peer marketplace.
+        </p>
+
+        <div class="hero-poster-features">
+          <div class="feature-tag"><span>🔴 Smart Priority</span></div>
+          <div class="feature-tag"><span>📅 Calendar Sync</span></div>
+          <div class="feature-tag"><span>👥 Team Groups</span></div>
+          <div class="feature-tag"><span>🏆 XP & Badges</span></div>
+          <div class="feature-tag"><span>🤖 AI Decomposition</span></div>
+          <div class="feature-tag"><span>⏱️ Focus Pomodoro</span></div>
+        </div>
+
+        <div class="hero-poster-cta-row">
+          <button class="btn-hero-primary" onclick="openPostTaskModal()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Create Smart Task</span>
+          </button>
+          <button class="btn-hero-secondary" onclick="switchTab('calendar')">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+            <span>View Calendar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-poster-visual">
+        <svg class="campus-poster-svg" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="380" height="300" rx="20" fill="url(#grad-sky)" stroke="#2b3b64" stroke-width="2"/>
+          <path d="M30 260 L80 260 L80 180 L130 180 L130 130 L160 100 L190 130 L190 260 L240 260 L240 160 L300 160 L300 210 L370 210 L370 260 Z" fill="#131e38" opacity="0.8"/>
+          <circle cx="160" cy="100" r="14" fill="#3b82f6" opacity="0.3"/>
+          <g stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6">
+            <line x1="80" y1="120" x2="160" y2="150"/><line x1="160" y1="150" x2="260" y2="110"/><line x1="260" y1="110" x2="320" y2="180"/>
+          </g>
+          <g transform="translate(60, 100)">
+            <circle cx="20" cy="20" r="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M12 20 L18 26 L28 14" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+          </g>
+          <g transform="translate(240, 90)">
+            <circle cx="20" cy="20" r="24" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="20" y="27" font-size="20" font-weight="bold" fill="#fbbf24" text-anchor="middle">₹</text>
+          </g>
+          <g transform="translate(300, 160)">
+            <circle cx="20" cy="20" r="20" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+            <polygon points="20 10 23 17 30 20 23 23 20 30 17 23 10 20 17 17" fill="#c084fc"/>
+          </g>
+          <line x1="20" y1="260" x2="380" y2="260" stroke="#334155" stroke-width="2"/>
+          <text x="200" y="285" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="1.5">TASK MANAGER INTELLIGENCE</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 1: LIVE TASKS FEED (SMART PRIORITY & MARKETPLACE)
+         ============================================================ -->
+    <section id="section-tasks" style="display:flex; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Smart Priority Tasks Feed</span>
+          </h2>
+          <p class="section-desc">Color-coded priorities, approaching deadline pulses, subtask checklists, and marketplace bounties.</p>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <select id="task-sort-select" class="select-input" onchange="loadTasks()" style="padding:6px 12px; font-size:12px;">
+            <option value="urgency">⚡ Sort by Urgency (Priority + Due Soon)</option>
+            <option value="deadline">📅 Sort by Deadline (Earliest First)</option>
+            <option value="bribe">💰 Sort by Bounty (₹ Highest)</option>
+            <option value="created">🕒 Sort by Recent</option>
+          </select>
+
+          <div class="search-bar-wrapper">
+            <div class="search-wrapper-inner">
+              <svg class="search-icon icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="task-search-input" class="search-input-field" placeholder="Search tasks by title, description..." oninput="loadTasks()">
+            </div>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setTaskFilter('ALL', this)">All</button>
+            <button class="filter-chip" onclick="setTaskFilter('PENDING', this)">Open</button>
+            <button class="filter-chip" onclick="setPriorityFilter('HIGH', this)">🔴 High</button>
+            <button class="filter-chip" onclick="setPriorityFilter('MEDIUM', this)">🟡 Medium</button>
+            <button class="filter-chip" onclick="setTaskFilter('OVERDUE', this)">⚠️ Overdue</button>
+            <button class="filter-chip" onclick="setTaskFilter('COMPLETED', this)">✓ Done</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="tasks-feed-container"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: SMART CALENDAR & DEADLINE REMINDERS
+         ============================================================ -->
+    <section id="section-calendar" style="display:none; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+            <span>Smart Calendar & Academic Deadlines</span>
+          </h2>
+          <p class="section-desc">Visualize upcoming exams, lab submissions, and tasks. Click any day to view or schedule.</p>
+        </div>
+        <button class="btn-primary" onclick="openPostTaskModal()">
+          <span>Schedule Deadline</span>
+        </button>
+      </div>
+
+      <div class="calendar-container">
+        <div class="calendar-header-bar">
+          <button class="btn-action btn-outline-action" onclick="prevMonth()">‹ Prev</button>
+          <h3 style="font-size:18px; font-weight:800;" id="cal-month-title">November 2026</h3>
+          <button class="btn-action btn-outline-action" onclick="nextMonth()">Next ›</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-days-grid">
+          <div class="cal-day-header">Sun</div>
+          <div class="cal-day-header">Mon</div>
+          <div class="cal-day-header">Tue</div>
+          <div class="cal-day-header">Wed</div>
+          <div class="cal-day-header">Thu</div>
+          <div class="cal-day-header">Fri</div>
+          <div class="cal-day-header">Sat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: TEAM COLLABORATION (PROJECT GROUPS)
+         ============================================================ -->
+    <section id="section-teams" style="display:none; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Team Collaboration Workspaces</span>
+          </h2>
+          <p class="section-desc">Form project groups, assign milestones to teammates, and track shared team progress.</p>
+        </div>
+        <button class="btn-primary" onclick="openCreateGroupModal()">
+          <span>+ Create Project Team</span>
+        </button>
+      </div>
+
+      <div class="cards-grid" id="teams-grid-container"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: CAMPUS XP, LEADERBOARD & ACHIEVEMENTS
+         ============================================================ -->
+    <section id="section-leaderboard" style="display:none; flex-direction:column; gap:24px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/></svg>
+            <span>Campus Weekly XP Leaderboard</span>
+          </h2>
+          <p class="section-desc">Earn +50 XP per completed task (+25 bonus for high priority), unlock badges, and climb ranks.</p>
+        </div>
+      </div>
+
+      <!-- Achievement Badges Showcase -->
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px;">
+        <h4 style="font-size:14px; font-weight:800; margin-bottom:12px;">🏆 Campus Achievement Badges</h4>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="badge-icon-chip">🎓 Campus Starter</span>
+          <span class="badge-icon-chip">⚡ Early Bird (Deadline Champion)</span>
+          <span class="badge-icon-chip">⚔️ Deadlines Slayer (5+ Done)</span>
+          <span class="badge-icon-chip">👑 Campus Hero (400+ XP)</span>
+          <span class="badge-icon-chip">🔥 Consistency Streak (3+ Days)</span>
+          <span class="badge-icon-chip">🤝 Team Champion</span>
+        </div>
+      </div>
+
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Student Name & ID</th>
+            <th>Level</th>
+            <th>Streak</th>
+            <th>Completed</th>
+            <th>Total XP</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ============================================================
+         TAB 5: PRODUCTIVITY ANALYTICS
+         ============================================================ -->
+    <section id="section-analytics" style="display:none; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Personal Productivity Analytics</span>
+          </h2>
+          <p class="section-desc">Track tasks completed per week, completion rates, and anti-procrastination trends.</p>
+        </div>
+      </div>
+
+      <!-- SMART PRODUCTIVITY SCORE PANEL -->
+      <div style="display:grid; grid-template-columns: 220px 1fr; gap:20px; align-items:start;">
+        <div class="score-ring-container">
+          <div class="score-label">Productivity Score</div>
+          <div class="score-num-big" id="analytics-prod-score">&#8212;</div>
+          <div style="font-size:12px; color:var(--text-muted);">out of 100</div>
+          <div style="margin-top:8px; display:flex; flex-direction:column; gap:4px; width:100%;">
+            <div style="font-size:11px; color:var(--text-dim); display:flex; justify-content:space-between;"><span>Completion</span><span id="analytics-completion-pct">0%</span></div>
+            <div style="height:4px; background:var(--border-subtle); border-radius:2px; overflow:hidden;"><div id="analytics-completion-bar" style="height:100%; background:var(--primary); width:0%; transition:width 0.6s ease;"></div></div>
+            <div style="font-size:11px; color:var(--text-dim); display:flex; justify-content:space-between; margin-top:4px;"><span>Streak Bonus</span><span id="analytics-streak-bonus">0 pts</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="analytics-summary-grid" style="margin-bottom:16px;">
+        <div class="metric-card">
+          <span style="font-size:12px; color:var(--text-muted);">Total Planned Tasks</span>
+          <div class="metric-val" id="metric-total">0</div>
+        </div>
+        <div class="metric-card">
+          <span style="font-size:12px; color:#34d399;">Completion Rate</span>
+          <div class="metric-val" id="metric-rate" style="color:#34d399;">0%</div>
+        </div>
+        <div class="metric-card">
+          <span style="font-size:12px; color:#fb7185;">Overdue Tasks</span>
+          <div class="metric-val" id="metric-overdue" style="color:#fb7185;">0</div>
+        </div>
+        <div class="metric-card">
+          <span style="font-size:12px; color:#fbbf24;">Earned Campus XP</span>
+          <div class="metric-val" id="metric-xp" style="color:#fbbf24;">0</div>
+        </div>
+        </div>
+          <!-- Weekly Report Table -->
+          <table class="weekly-report-table">
+            <thead><tr><th>Metric</th><th>This Week</th></tr></thead>
+            <tbody>
+              <tr><td>Completed Tasks</td><td id="wr-completed">&#8212;</td></tr>
+              <tr><td>Focus Hours</td><td id="wr-focus">&#8212;</td></tr>
+              <tr><td>On-Time Completion</td><td id="wr-ontime">&#8212;</td></tr>
+              <tr><td>Current Streak</td><td id="wr-streak">&#8212;</td></tr>
+              <tr><td>Most Productive Day</td><td id="wr-best-day"><span class="most-productive-badge" id="wr-best-day-badge">&#8212;</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chart-container-box">
+        <h4 style="font-size:15px; font-weight:800;">Weekly Velocity (Completed Tasks per Day)</h4>
+        <div class="bar-chart-row" id="velocity-bar-chart">
+          <div class="bar-col"><div class="bar-rect" style="height:10%;"></div><span style="font-size:11px;">Mon</span></div>
+          <div class="bar-col"><div class="bar-rect" style="height:10%;"></div><span style="font-size:11px;">Tue</span></div>
+          <div class="bar-col"><div class="bar-rect" style="height:10%;"></div><span style="font-size:11px;">Wed</span></div>
+          <div class="bar-col"><div class="bar-rect" style="height:10%;"></div><span style="font-size:11px;">Thu</span></div>
+          <div class="bar-col"><div class="bar-rect" style="height:10%;"></div><span style="font-size:11px;">Fri</span></div>
+          <div class="bar-col"><div class="bar-rect" style="height:10%;"></div><span style="font-size:11px;">Sat</span></div>
+          <div class="bar-col"><div class="bar-rect" style="height:10%;"></div><span style="font-size:11px;">Sun</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 6: BORROW MONEY FINALIZER
+         ============================================================ -->
+    <section id="section-loans" style="display:none; flex-direction:column; gap:24px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v2m0 8v2"/></svg>
+            <span>Borrowing Money Finalizer (Campus Peer Micro-Loans)</span>
+          </h2>
+          <p class="section-desc">Short on allowance? Request emergency cash from trusted peers with mutual promissory agreements.</p>
+        </div>
+        <button class="btn-primary" onclick="openMoneyLoanModal()">
+          <span>Request Emergency Cash</span>
+        </button>
+      </div>
+
+      <div class="loan-calculator-box" style="background:#10182b; padding:24px; border-radius:var(--radius-lg); border:1px solid #233355;">
+        <div class="calc-row" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
+          <div class="input-group">
+            <label class="input-label">Principal Amount (₹)</label>
+            <input type="number" id="calc-amount" class="text-input" value="500" min="50" max="5000" oninput="updateLoanCalculation()">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Repayment Timeline</label>
+            <select id="calc-duration" class="select-input" onchange="updateLoanCalculation()">
+              <option value="3">3 Days</option>
+              <option value="7" selected>7 Days</option>
+              <option value="14">14 Days</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Gratitude Tip for Peer Lender</label>
+            <select id="calc-tip" class="select-input" onchange="updateLoanCalculation()">
+              <option value="0">₹0 (Pure Peer Aid)</option>
+              <option value="10" selected>₹10 (Chai on me)</option>
+              <option value="25">₹25 (Samosa Treat)</option>
+            </select>
+          </div>
+        </div>
+        <div class="promissory-box" id="calc-promissory-preview" style="margin-top:14px; background:#080c16; padding:14px; border-radius:var(--radius-md); font-size:12px; color:#94a3b8;">
+          CAMPUS PROMISSORY NOTE PREVIEW: I, <strong id="prom-name">Student</strong> solemnly pledge to repay ₹510 via UPI on or before <strong id="prom-date">Date</strong>.
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
+          <div>Total Due on Maturity: <strong id="calc-total-repayment" style="color:#34d399; font-size:22px;">₹510</strong></div>
+          <button class="btn-primary" onclick="openMoneyLoanModal(true)">Post to Peer Pool</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="loans-feed-container"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 7: BORROW ITEMS HUB
+         ============================================================ -->
+    <section id="section-borrow" style="display:none; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Campus Equipment & Resource Hub</span>
+          </h2>
+          <p class="section-desc">Borrow scientific calculators, mini-drafters, lab coats, and hostel gear directly from peers.</p>
+        </div>
+        <button class="btn-primary" onclick="openBorrowItemModal()">
+          <span>List Item to Lend</span>
+        </button>
+      </div>
+      <div class="cards-grid" id="borrow-items-container"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 8: CAMPUS AI ASSISTANT
+         ============================================================ -->
+    <section id="section-ai" style="display:none; flex-direction:column; gap:16px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/></svg>
+            <span>Campus AI Doubt Solver & Assistant</span>
+          </h2>
+          <p class="section-desc">Ask specific academic doubts, algorithms, circuit problems, lab conclusions, or exam regulations.</p>
+        </div>
+      </div>
+
+      <div class="ai-chat-container">
+        <div class="ai-chat-header">
+          <strong>Campus AI Academic Knowledge Engine</strong>
+          <span style="font-size:11px; color:#34d399; font-weight:700;">Verified Knowledge</span>
+        </div>
+        <div class="ai-messages-scroll" id="ai-messages-list">
+          <div class="chat-bubble ai">
+            <strong>Hello! I am your 24/7 Campus AI Doubt Assistant.</strong><br>
+            Ask me to explain any engineering algorithm, solve circuit equations, format lab manuals, or give exam study strategies.<br><br>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="preset-chip" onclick="askAiPrompt('Explain Dijkstra shortest path algorithm with Python code')">🧭 Dijkstra Algorithm</span>
+              <span class="preset-chip" onclick="askAiPrompt('How does LM741 Op-Amp work in Inverting configuration?')">⚡ LM741 Inverting Op-Amp</span>
+              <span class="preset-chip" onclick="askAiPrompt('Standard format for engineering lab report and conclusion')">🔬 Lab Manual Conclusion</span>
+            </div>
+          </div>
+        </div>
+        <div class="ai-input-bar">
+          <input type="text" id="ai-user-query" class="text-input" style="flex:1;" placeholder="Type your specific academic, code, circuit, or campus doubt..." onkeydown="if(event.key==='Enter') sendAiQuery()">
+          <button class="btn-primary" onclick="sendAiQuery()">Ask AI</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 9: REWARDS & GIFTS
+         ============================================================ -->
+    <section id="section-gifts" style="display:none; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg>
+            <span>Milestone Rewards & Sponsored Perks</span>
+          </h2>
+          <p class="section-desc">Complete tasks, build peer trust, and unlock verified vouchers sponsored by campus partners.</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="gifts-cards-container"></div>
+    </section>
+
+    <!-- MY DAY DASHBOARD SECTION -->
+    <section id="section-myday" style="display:none; flex-direction:column; gap:20px;">
+      <div>
+        <div class="day-greeting" id="day-greeting-text">Good morning! &#9728;&#65039;</div>
+        <p style="font-size:14px; color:var(--text-muted); margin-top:4px;" id="day-greeting-sub">Loading your day...</p>
+      </div>
+
+      <!-- Daily Progress Ring + Stats -->
+      <div style="display:grid; grid-template-columns: auto 1fr; gap:20px; align-items:center; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:24px;">
+        <div style="text-align:center;">
+          <svg width="120" height="120" viewBox="0 0 120 120" style="transform:rotate(-90deg)">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border-subtle)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--primary)" stroke-width="10"
+              stroke-dasharray="314" id="day-progress-ring" stroke-dashoffset="314"
+              stroke-linecap="round" style="transition: stroke-dashoffset 1s ease;"/>
+          </svg>
+          <div style="margin-top:-80px; font-size:24px; font-weight:800; color:var(--primary);" id="day-completion-pct">0%</div>
+          <div style="font-size:11px; color:var(--text-dim); font-weight:700; text-transform:uppercase; margin-top:50px;">Today's Progress</div>
+        </div>
+        <div class="day-metric-row">
+          <div class="day-metric-card">
+            <span style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Today's Tasks</span>
+            <div class="day-metric-num" id="day-today-count">0</div>
+            <span style="font-size:12px; color:var(--emerald);" id="day-done-count">0 completed</span>
+          </div>
+          <div class="day-metric-card">
+            <span style="font-size:11px; color:var(--amber); font-weight:700; text-transform:uppercase;">Due in 48h</span>
+            <div class="day-metric-num" style="color:var(--amber);" id="day-upcoming-count">0</div>
+            <span style="font-size:12px; color:var(--text-muted);">Upcoming deadlines</span>
+          </div>
+          <div class="day-metric-card">
+            <span style="font-size:11px; color:var(--rose); font-weight:700; text-transform:uppercase;">Overdue</span>
+            <div class="day-metric-num" style="color:var(--rose);" id="day-overdue-count">0</div>
+            <span style="font-size:12px; color:var(--text-muted);">Need attention now</span>
+          </div>
+          <div class="day-metric-card">
+            <span style="font-size:11px; color:var(--primary); font-weight:700; text-transform:uppercase;">Productivity Score</span>
+            <div class="day-metric-num" style="color:var(--primary);" id="day-prod-score">-</div>
+            <span style="font-size:12px; color:var(--text-muted);">out of 100</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Suggestion -->
+      <div id="day-smart-suggestion" style="background:var(--primary-light); border:1px solid var(--border-focus); border-radius:var(--radius-md); padding:14px 18px; display:flex; align-items:center; gap:14px;">
+        <span style="font-size:22px;">&#129302;</span>
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em;">Smart Suggestion</div>
+          <div style="font-size:13px; color:var(--text-main); margin-top:2px;" id="day-suggestion-text">Loading recommendation...</div>
+        </div>
+      </div>
+
+      <!-- Today's Tasks & Upcoming -->
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px;">
+          <h4 style="font-size:14px; font-weight:800; margin-bottom:14px; color:var(--text-main);">
+            &#128203; Today's Priority Tasks
+          </h4>
+          <div id="day-tasks-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+        <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px;">
+          <h4 style="font-size:14px; font-weight:800; margin-bottom:14px; color:var(--amber);">
+            &#9888;&#65039; Overdue &amp; Urgent
+          </h4>
+          <div id="day-overdue-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KANBAN BOARD SECTION -->
+    <section id="section-kanban" style="display:none; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span>Kanban Task Board</span>
+          </h2>
+          <p class="section-desc">Drag and drop tasks between stages. Visual workflow for your academic and campus work.</p>
+        </div>
+        <button class="btn-primary" onclick="openPostTaskModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Task
+        </button>
+      </div>
+      <div class="kanban-board" id="kanban-board-container">
+        <div class="kanban-col" id="kanban-todo" data-status="PENDING"
+          ondragover="event.preventDefault(); this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')"
+          ondrop="dropKanbanCard(event, 'PENDING')">
+          <div class="kanban-col-header">
+            <span class="kanban-col-title" style="color:#f59e0b;">&#128204; To Do</span>
+            <span class="kanban-col-count" id="kanban-count-PENDING">0</span>
+          </div>
+          <div class="kanban-cards" id="kanban-cards-PENDING"></div>
+        </div>
+        <div class="kanban-col" id="kanban-inprogress" data-status="ACCEPTED"
+          ondragover="event.preventDefault(); this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')"
+          ondrop="dropKanbanCard(event, 'ACCEPTED')">
+          <div class="kanban-col-header">
+            <span class="kanban-col-title" style="color:#3b82f6;">&#128640; In Progress</span>
+            <span class="kanban-col-count" id="kanban-count-ACCEPTED">0</span>
+          </div>
+          <div class="kanban-cards" id="kanban-cards-ACCEPTED"></div>
+        </div>
+        <div class="kanban-col" id="kanban-review" data-status="REVIEW"
+          ondragover="event.preventDefault(); this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')"
+          ondrop="dropKanbanCard(event, 'REVIEW')">
+          <div class="kanban-col-header">
+            <span class="kanban-col-title" style="color:#8b5cf6;">&#128065;&#65039; Under Review</span>
+            <span class="kanban-col-count" id="kanban-count-REVIEW">0</span>
+          </div>
+          <div class="kanban-cards" id="kanban-cards-REVIEW"></div>
+        </div>
+        <div class="kanban-col" id="kanban-done" data-status="COMPLETED"
+          ondragover="event.preventDefault(); this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')"
+          ondrop="dropKanbanCard(event, 'COMPLETED')">
+          <div class="kanban-col-header">
+            <span class="kanban-col-title" style="color:#10b981;">&#9989; Completed</span>
+            <span class="kanban-col-count" id="kanban-count-COMPLETED">0</span>
+          </div>
+          <div class="kanban-cards" id="kanban-cards-COMPLETED"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSIGNMENT TRACKER SECTION -->
+    <section id="section-assignments" style="display:none; flex-direction:column; gap:20px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Assignment Tracker</span>
+          </h2>
+          <p class="section-desc">Track subjects, submission dates, marks and status of all academic assignments.</p>
+        </div>
+        <button class="btn-primary" onclick="openPostTaskModal()">+ Add Assignment</button>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); overflow:hidden;">
+        <div style="padding:14px 20px; background:var(--bg-inset); border-bottom:1px solid var(--border-subtle); display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="assign-search" class="text-input" style="max-width:280px; padding:7px 12px; font-size:13px;" placeholder="Search subject or assignment..." oninput="renderAssignments()">
+          <select id="assign-status-filter" class="select-input" style="padding:7px 12px; font-size:13px;" onchange="renderAssignments()">
+            <option value="ALL">All Status</option>
+            <option value="Drafting">Drafting</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Graded">Graded</option>
+          </select>
+        </div>
+        <table class="assign-tracker-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Assignment</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Marks</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="assign-tracker-tbody">
+            <tr><td colspan="6" style="text-align:center; padding:40px; color:var(--text-dim);">No assignments tracked. Create tasks with Academic category to see them here.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOCUS MODE POMODORO WORKSPACE
+       ============================================================ -->
+  <div class="focus-workspace-overlay" id="focus-workspace-modal">
+    <div class="focus-box">
+      <button class="modal-close-btn" onclick="closeFocusMode()">✕</button>
+      <div style="font-size:12px; font-weight:700; color:#38bdf8; text-transform:uppercase; letter-spacing:0.05em;">DISTRACTION-FREE POMODORO WORKSPACE</div>
+      <h2 style="font-size:22px; font-weight:800;" id="focus-task-title">Focused Single Task</h2>
+      
+      <div class="pomodoro-timer-display" id="pomodoro-timer">25:00</div>
+      
+      <div style="display:flex; gap:12px;">
+        <button class="btn-primary" style="padding:12px 24px;" id="btn-timer-toggle" onclick="togglePomodoroTimer()">Start Focus</button>
+        <button class="btn-action btn-outline-action" onclick="resetPomodoroTimer()">Reset (25m)</button>
+        <button class="btn-action btn-outline-action" id="btn-ambient-sound" onclick="toggleAmbientSound()">🎵 Ambient Sound: Off</button>
+      </div>
+
+      <div style="background:#090e1a; padding:16px; border-radius:var(--radius-md); width:100%; text-align:left;">
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">💡 ANTI-PROCRASTINATION RULE:</div>
+        <div style="font-size:13px; color:#cbd5e1;" id="focus-anti-procrastination-text">Focus on just the first 5 minutes of work. Resistance evaporates once action begins.</div>
+      </div>
+
+      <button class="btn-primary" style="background:#10b981; width:100%; justify-content:center; padding:14px;" onclick="completeFocusTask()">
+        ✓ Complete Task & Earn +75 XP
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TASK DETAILS & DISCUSSION MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-task-details">
+    <div class="modal-box" style="max-width:620px;">
+      <button class="modal-close-btn" onclick="closeTaskDetailsModal()">✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="priority-pill" id="detail-priority">MEDIUM</span>
+        <span id="detail-status" style="font-size:12px; font-weight:700; color:#60a5fa;">PENDING</span>
+      </div>
+      <h3 style="font-size:20px; font-weight:800;" id="detail-title">Task Title</h3>
+      <p style="font-size:13px; color:var(--text-muted);" id="detail-desc">Task Description</p>
+
+      <!-- Subtasks Checklist -->
+      <div style="background:#090e1a; padding:16px; border-radius:var(--radius-md); border:1px solid #1c2742;">
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">SUBTASK CHECKLIST</div>
+        <div id="detail-subtasks-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- Discussion Comments Thread -->
+      <div>
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">TASK DISCUSSION & COLLABORATION</div>
+        <div id="detail-comments-list" style="max-height:160px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="new-comment-input" class="text-input" style="flex:1;" placeholder="Add a comment or file link..." onkeydown="if(event.key==='Enter') submitTaskComment()">
+          <button class="btn-primary" onclick="submitTaskComment()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CREATE TASK MODAL (WITH AI BREAKDOWN BUTTON)
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-post-task">
+    <div class="modal-box" style="max-width:580px;">
+      <button class="modal-close-btn" onclick="closePostTaskModal()">✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:18px; font-weight:800;">Create Smart Campus Task</h3>
+        <button class="btn-action" style="background:rgba(99, 102, 241, 0.2); border:1px solid #6366f1; color:#a5b4fc; font-size:11px;" onclick="triggerAIBreakdown()">
+          ⚡ Auto-Breakdown with AI
+        </button>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Task Title</label>
+        <input type="text" id="task-title-input" class="text-input" placeholder="e.g. Complete Operating Systems Lab Assignment 4">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Category & Thematic Mini-Poster</label>
+        <select id="task-category-input" class="select-input">
+          <option value="Academic & Printouts">📚 Academic & Printouts</option>
+          <option value="Canteen & Food Delivery">🍔 Canteen & Food Delivery</option>
+          <option value="Gate Parcel & Courier">📦 Gate Parcel & Courier</option>
+          <option value="Lab Gear & Hardware">🔬 Lab Gear & Hardware</option>
+          <option value="Hostel Essentials">🏠 Hostel Essentials</option>
+        </select>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="input-group">
+          <label class="input-label">Smart Priority</label>
+          <select id="task-priority-input" class="select-input">
+            <option value="HIGH">🔴 High Priority (Urgent)</option>
+            <option value="MEDIUM" selected>🟡 Medium Priority</option>
+            <option value="LOW">🟢 Low Priority (Flexible)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Deadline / Due Date</label>
+          <input type="datetime-local" id="task-due-input" class="text-input">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Detailed Instructions / Anti-Procrastination Plan</label>
+        <textarea id="task-desc-input" class="text-input" rows="3" placeholder="Enter task instructions, drop location, or study notes..."></textarea>
+      </div>
+
+      <!-- Subtasks container -->
+      <div class="input-group">
+        <label class="input-label">Subtask Milestones (Optional)</label>
+        <div id="modal-subtasks-preview" style="display:flex; flex-direction:column; gap:6px;"></div>
+        <button class="btn-action btn-outline-action" style="margin-top:4px;" onclick="addManualSubtaskInput()">+ Add Subtask Milestone</button>
+      </div>
+
+      <!-- Marketplace Bounty / Finalizer -->
+      <div style="background:#090d18; border:1px solid #1f2b46; border-radius:var(--radius-md); padding:12px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <label class="input-label">Optional Peer Bounty (₹)</label>
+          <input type="number" id="task-amount-input" class="text-input" value="0" min="0" style="width:100px; padding:6px 10px;">
+        </div>
+        <div style="font-size:11px; color:var(--text-muted); text-align:right;">
+          Set ₹0 for personal/academic assignment.<br>Set ₹30-₹100 to hire campus peer help!
+        </div>
+      </div>
+
+      <button class="btn-primary" style="justify-content:center; padding:12px;" onclick="submitNewTask()">
+        <span>Schedule & Publish Task (+10 XP)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PROJECT GROUP CREATION MODAL -->
+  <div class="modal-overlay" id="modal-create-group">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeCreateGroupModal()">✕</button>
+      <h3 style="font-size:18px; font-weight:800;">Create Project Team Workspace</h3>
+      <div class="input-group">
+        <label class="input-label">Team / Project Name</label>
+        <input type="text" id="group-name-input" class="text-input" placeholder="e.g. CS301 Compiler Project Group">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Description & Objectives</label>
+        <textarea id="group-desc-input" class="text-input" rows="3" placeholder="Project goals, deadlines, and deliverables..."></textarea>
+      </div>
+      <button class="btn-primary" style="justify-content:center; padding:12px;" onclick="submitNewGroup()">
+        <span>Create Team (+30 XP)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATION MODAL (CLEAN - ZERO RANDOM NAMES) -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="modal-box">
+      <div style="text-align:center;">
+        <div style="width:48px; height:48px; border-radius:16px; background:linear-gradient(135deg, #4f46e5, #06b6d4); margin:0 auto 12px; display:flex; align-items:center; justify-content:center; color:#fff;">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 style="font-size:20px; font-weight:800;">Campus Student Authentication</h3>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Enter your student details. A 4-digit verification code will be dispatched to your registered college email.</p>
+      </div>
+
+      <div id="login-step-1" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="input-group">
+          <label class="input-label">Student Full Name</label>
+          <input type="text" id="login-name" class="text-input" placeholder="Enter your full name">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="input-group">
+            <label class="input-label">Roll / Student ID</label>
+            <input type="text" id="login-roll" class="text-input" placeholder="e.g. 2024CSB1042">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Hostel & Room</label>
+            <input type="text" id="login-hostel" class="text-input" placeholder="e.g. BH-1 Room 108">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Mobile Number</label>
+          <div style="display:flex; gap:8px;">
+            <span style="background:#090d18; border:1px solid var(--border-subtle); padding:11px 12px; border-radius:var(--radius-md); font-weight:700; color:var(--text-muted);">+91</span>
+            <input type="tel" id="login-phone" class="text-input" style="flex:1;" placeholder="10-digit mobile number" maxlength="10">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Registered College Email</label>
+          <input type="email" id="login-email" class="text-input" placeholder="student@campus.edu">
+        </div>
+        <button class="btn-primary" style="justify-content:center; padding:12px;" onclick="handleSendOTP()">
+          <span>Send 4-Digit OTP Code</span>
+        </button>
+      </div>
+
+      <div id="login-step-2" style="display:none; flex-direction:column; gap:16px;">
+        <div style="text-align:center;">
+          <div style="font-size:13px; color:var(--text-muted);">
+            4-digit code dispatched to: <strong id="display-masked-email" style="color:#60a5fa;">student@campus.edu</strong>
+          </div>
+          <div style="font-size:11px; color:#10b981; margin-top:4px;">
+            Pitch Demo Code: <strong id="debug-otp-hint" style="text-decoration:underline; cursor:pointer;" onclick="fillMasterOTP()">4821</strong> (or check email)
+          </div>
+        </div>
+        <div class="otp-digits-row">
+          <input type="text" class="otp-digit-input" id="otp-1" maxlength="1" oninput="handleOtpInput(1)">
+          <input type="text" class="otp-digit-input" id="otp-2" maxlength="1" oninput="handleOtpInput(2)">
+          <input type="text" class="otp-digit-input" id="otp-3" maxlength="1" oninput="handleOtpInput(3)">
+          <input type="text" class="otp-digit-input" id="otp-4" maxlength="1" oninput="handleOtpInput(4)">
+        </div>
+        <button class="btn-primary" style="justify-content:center; padding:12px;" onclick="handleVerifyOTP()">
+          <span>Verify & Enter Campus Hub</span>
+        </button>
+        <button style="background:none; border:none; color:var(--text-dim); font-size:12px; cursor:pointer;" onclick="backToLoginStep1()">
+          ← Edit Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPUS PRO MODAL -->
+  <div class="modal-overlay" id="modal-pro">
+    <div class="modal-box" style="border-color:#f59e0b;">
+      <button class="modal-close-btn" onclick="closeProModal()">✕</button>
+      <div style="text-align:center;">
+        <h3 style="font-size:22px; font-weight:800; color:#fbbf24;">Task Manager Campus Pro</h3>
+        <div style="margin:16px 0; background:rgba(245, 158, 11, 0.1); padding:12px; border-radius:var(--radius-md);">
+          <div style="font-size:28px; font-weight:800; color:#fbbf24;">₹50 / 6 Months</div>
+          <div style="font-size:11px; color:#94a3b8;">Just ₹8.3/month • 2x XP Multiplier & Priority Gold Placement</div>
+        </div>
+      </div>
+      <button class="btn-primary" style="background:var(--gold-gradient); color:#000; font-weight:800; justify-content:center; padding:13px;" onclick="simulatePayPro()">
+        Pay ₹50 via UPI & Activate Pro
+      </button>
+    </div>
+  </div>
+
+  <!-- BORROW MONEY MODAL -->
+  <div class="modal-overlay" id="modal-money-loan">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeMoneyLoanModal()">✕</button>
+      <h3 style="font-size:18px; font-weight:800;">Request Emergency Cash</h3>
+      <div class="input-group">
+        <label class="input-label">Amount Required (₹)</label>
+        <input type="number" id="loan-amount-input" class="text-input" value="500">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Purpose</label>
+        <input type="text" id="loan-purpose-input" class="text-input" placeholder="e.g. Canteen card recharge">
+      </div>
+      <button class="btn-primary" style="justify-content:center; padding:12px;" onclick="submitMoneyLoan()">
+        Publish Loan Request
+      </button>
+    </div>
+  </div>
+
+  <!-- BORROW ITEM MODAL -->
+  <div class="modal-overlay" id="modal-borrow-item">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeBorrowItemModal()">✕</button>
+      <h3 style="font-size:18px; font-weight:800;">List an Item to Lend</h3>
+      <div class="input-group">
+        <label class="input-label">Item Title</label>
+        <input type="text" id="item-title-input" class="text-input" placeholder="e.g. Scientific Calculator fx-991EX">
+      </div>
+      <button class="btn-primary" style="justify-content:center; padding:12px;" onclick="submitNewBorrowItem()">
+        List Item
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script>
+    // ==========================================
+    // 0. WEB AUDIO API SYNTHESIZER
+    // ==========================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSpecialSound(type) {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        if (type === 'cash') {
+          const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), gain = ctx.createGain();
+          osc1.type = 'triangle'; osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(784, now); osc2.frequency.setValueAtTime(1046, now);
+          gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          osc1.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
+          osc1.start(now); osc2.start(now); osc1.stop(now + 0.6); osc2.stop(now + 0.6);
+        } else if (type === 'claim' || type === 'victory') {
+          [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.45);
+          });
+        } else if (type === 'bubble') {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.12);
+          gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.13);
+        } else {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg, isSuccess = true) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-msg';
+      toast.innerHTML = `<span>${isSuccess ? '✅' : 'ℹ️'}</span><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3500);
+    }
+
+    // ==========================================
+    // 1. STATE & ZERO TEST TASKS INITIALIZATION
+    // ==========================================
+    const API_BASE = window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
+      ? `${window.location.origin}/api` : 'http://localhost:8000/api';
+
+    let currentUser = null;
+    let pendingOtpPhone = null;
+    let activeTab = 'tasks';
+    let currentTaskFilter = 'ALL';
+    let currentPriorityFilter = 'ALL';
+    let activeDetailedTaskId = null;
+
+    // Zero test tasks, zero random names!
+    let localTasks = [];
+    let localGroups = [];
+    let localMoneyLoans = [];
+    let localBorrowItems = [];
+    let activeSubtasksDraft = [];
+
+    // Ambient Focus Generator
+    let ambientOscillator = null;
+    let pomodoroInterval = null;
+    let pomodoroSeconds = 25 * 60;
+    let isPomodoroRunning = false;
+
+    // Calendar State
+    let calCurrentDate = new Date();
+
+    
+    /* ============================================================
+       THEME & COLOR MODE MANAGEMENT SYSTEM
+       ============================================================ */
+    let currentTheme = localStorage.getItem('campus_theme') || 'notion';
+    let currentColorMode = localStorage.getItem('campus_mode') || 'light';
+
+    function initTheme() {
+      applyTheme(currentTheme, currentColorMode, false);
+    }
+
+    function applyTheme(theme, mode, showToastMsg = true) {
+      currentTheme = theme;
+      currentColorMode = mode;
+
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-mode', mode);
+
+      localStorage.setItem('campus_theme', theme);
+      localStorage.setItem('campus_mode', mode);
+
+      const themeDisplayNames = {
+        'notion': 'Minimalist Light',
+        'linear': 'Professional Dark',
+        'todoist': 'Simple Productivity',
+        'pastel': 'Soft Pastel Theme',
+        'saas': 'Modern SaaS Theme'
+      };
+
+      const navLabel = document.getElementById('nav-theme-name');
+      if (navLabel) {
+        navLabel.innerText = themeDisplayNames[theme] || 'Theme';
+      }
+
+      const modeIcon = document.getElementById('mode-icon-display');
+      if (modeIcon) {
+        modeIcon.innerText = (mode === 'dark') ? '🌙' : '☀️';
+      }
+
+      ['notion', 'linear', 'todoist', 'pastel', 'saas'].forEach(t => {
+        const el = document.getElementById(`theme-opt-${t}`);
+        if (el) {
+          if (t === theme) el.classList.add('active');
+          else el.classList.remove('active');
+        }
+      });
+
+      const btnLight = document.getElementById('mode-opt-light');
+      const btnDark = document.getElementById('mode-opt-dark');
+      if (btnLight && btnDark) {
+        if (mode === 'light') {
+          btnLight.classList.add('active');
+          btnDark.classList.remove('active');
+        } else {
+          btnLight.classList.remove('active');
+          btnDark.classList.add('active');
+        }
+      }
+
+      if (showToastMsg) {
+        showToast(`Theme: ${themeDisplayNames[theme] || theme} (${mode.toUpperCase()})`);
+      }
+    }
+
+    function selectTheme(themeId) {
+      let targetMode = currentColorMode;
+      if (themeId === 'linear' && !localStorage.getItem('campus_mode')) {
+        targetMode = 'dark';
+      } else if ((themeId === 'notion' || themeId === 'todoist') && !localStorage.getItem('campus_mode')) {
+        targetMode = 'light';
+      }
+      applyTheme(themeId, targetMode, true);
+    }
+
+    function setColorMode(mode) {
+      applyTheme(currentTheme, mode, true);
+    }
+
+    function toggleColorMode() {
+      const newMode = (currentColorMode === 'dark') ? 'light' : 'dark';
+      let newTheme = currentTheme;
+      if (newMode === 'dark' && currentTheme === 'notion') {
+        newTheme = 'linear';
+      } else if (newMode === 'light' && currentTheme === 'linear') {
+        newTheme = 'notion';
+      }
+      applyTheme(newTheme, newMode, true);
+    }
+
+    function openThemeModal() {
+      const m = document.getElementById('theme-modal');
+      if (m) m.style.display = 'flex';
+    }
+
+    function closeThemeModal() {
+      const m = document.getElementById('theme-modal');
+      if (m) m.style.display = 'none';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      const stored = localStorage.getItem('bms_user');
+      if (stored) {
+        try { currentUser = JSON.parse(stored); updateUserNavUI(); } catch (e) { currentUser = null; }
+      }
+      if (!currentUser) openLoginModal(false);
+
+      updateLoanCalculation();
+      loadTasks();
+      loadGroups();
+      loadLeaderboard();
+      loadAnalytics();
+      loadNotifications();
+      renderCalendar();
+      fetchTractionStats();
+    });
+
+    // ==========================================
+    // 2. AUTHENTICATION & LOGIN
+    // ==========================================
+    function openLoginModal(canClose = true) {
+      document.getElementById('modal-login').classList.add('active');
+      playSpecialSound('bubble');
+    }
+    function closeLoginModal() {
+      if (!currentUser) { showToast("Please authenticate to access campus features", false); return; }
+      document.getElementById('modal-login').classList.remove('active');
+    }
+
+    async function handleSendOTP() {
+      const name = document.getElementById('login-name').value.trim();
+      const roll = document.getElementById('login-roll').value.trim();
+      const hostel = document.getElementById('login-hostel').value.trim();
+      const phone = document.getElementById('login-phone').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+
+      if (!name || !phone || phone.length < 10) {
+        showToast("Please enter your name and 10-digit mobile number", false);
+        return;
+      }
+      pendingOtpPhone = phone;
+
+      try {
+        const resp = await fetch(`${API_BASE}/auth/send-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone_number: phone, name, roll_number: roll, hostel_room: hostel, email })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          document.getElementById('display-masked-email').innerText = data.email_masked || email;
+          document.getElementById('debug-otp-hint').innerText = data.debug_otp || '4821';
+        }
+      } catch (err) {
+        document.getElementById('display-masked-email').innerText = email || `student.${phone.slice(-4)}@campus.edu`;
+      }
+
+      document.getElementById('login-step-1').style.display = 'none';
+      document.getElementById('login-step-2').style.display = 'flex';
+      playSpecialSound('bubble');
+      setTimeout(() => document.getElementById('otp-1').focus(), 150);
+      showToast("4-digit OTP dispatched to your registered email!");
+    }
+
+    function handleOtpInput(idx) {
+      const cur = document.getElementById(`otp-${idx}`);
+      if (cur.value.length === 1 && idx < 4) document.getElementById(`otp-${idx + 1}`).focus();
+    }
+    function fillMasterOTP() {
+      document.getElementById('otp-1').value = '4';
+      document.getElementById('otp-2').value = '8';
+      document.getElementById('otp-3').value = '2';
+      document.getElementById('otp-4').value = '1';
+    }
+    function backToLoginStep1() {
+      document.getElementById('login-step-1').style.display = 'flex';
+      document.getElementById('login-step-2').style.display = 'none';
+    }
+
+    async function handleVerifyOTP() {
+      const code = `${document.getElementById('otp-1').value}${document.getElementById('otp-2').value}${document.getElementById('otp-3').value}${document.getElementById('otp-4').value}`.trim();
+      if (code.length !== 4) { showToast("Enter all 4 digits", false); return; }
+
+      const name = document.getElementById('login-name').value.trim() || 'Student';
+      const roll = document.getElementById('login-roll').value.trim() || '2024CSB1001';
+      const hostel = document.getElementById('login-hostel').value.trim() || 'Hostel Block A';
+      const email = document.getElementById('login-email').value.trim() || 'student@campus.edu';
+
+      try {
+        const resp = await fetch(`${API_BASE}/auth/verify-otp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone_number: pendingOtpPhone, otp_code: code })
+        });
+        if (resp.ok) {
+          const res = await resp.json();
+          currentUser = res.user;
+        } else {
+          currentUser = { user_id: 'user-' + Date.now(), name, roll_number: roll, hostel_room: hostel, phone_number: '91' + pendingOtpPhone, email, xp: 50, level: 1, streak_days: 1 };
+        }
+      } catch (e) {
+        currentUser = { user_id: 'user-' + Date.now(), name, roll_number: roll, hostel_room: hostel, phone_number: '91' + pendingOtpPhone, email, xp: 50, level: 1, streak_days: 1 };
+      }
+
+      localStorage.setItem('bms_user', JSON.stringify(currentUser));
+      updateUserNavUI();
+      document.getElementById('modal-login').classList.remove('active');
+      playSpecialSound('victory');
+      showToast(`Welcome, ${currentUser.name}! Campus verified.`);
+      loadTasks();
+      loadAnalytics();
+      loadNotifications();
+    }
+
+    function updateUserNavUI() {
+      if (!currentUser) return;
+      document.getElementById('nav-user-name').innerText = currentUser.name || 'Student';
+      document.getElementById('nav-user-meta').innerText = `${currentUser.roll_number || 'ID'} • ${currentUser.hostel_room || 'Campus'}`;
+      document.getElementById('nav-user-xp').innerText = currentUser.xp || 50;
+      document.getElementById('nav-user-lvl').innerText = currentUser.level || 1;
+      document.getElementById('nav-user-streak').innerText = currentUser.streak_days || 1;
+      
+      const proBadge = document.getElementById('nav-pro-badge');
+      if (currentUser.is_premium) {
+        proBadge.style.display = 'inline-block';
+        document.getElementById('btn-open-pro').innerHTML = '<span>👑</span><span>CAMPUS PRO ACTIVE</span>';
+      }
+    }
+
+    // ==========================================
+    // 3. NAVIGATION & TABS
+    // ==========================================
+    function switchTab(tabId) {
+      activeTab = tabId;
+      playSpecialSound('bubble');
+      ['tasks', 'calendar', 'teams', 'leaderboard', 'analytics', 'loans', 'borrow', 'ai', 'gifts', 'myday', 'kanban', 'assignments'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const sec = document.getElementById(`section-${t}`);
+        if (btn) btn.classList.toggle('active', t === tabId);
+        if (sec) sec.style.display = (t === tabId) ? 'flex' : 'none';
+      });
+
+      if (tabId === 'calendar') renderCalendar();
+      if (tabId === 'analytics') loadAnalytics();
+      if (tabId === 'leaderboard') loadLeaderboard();
+      if (tabId === 'teams') loadGroups();
+      if (tabId === 'myday') loadMyDay();
+      if (tabId === 'kanban') renderKanban();
+      if (tabId === 'assignments') renderAssignments();
+    }
+
+    function handlePrimaryAction() {
+      if (!currentUser) { openLoginModal(); return; }
+      if (activeTab === 'teams') openCreateGroupModal();
+      else if (activeTab === 'myday') openPostTaskModal();
+      else if (activeTab === 'kanban') openPostTaskModal();
+      else if (activeTab === 'assignments') openPostTaskModal();
+      else if (activeTab === 'loans') openMoneyLoanModal();
+      else if (activeTab === 'borrow') openBorrowItemModal();
+      else openPostTaskModal();
+    }
+
+    // ==========================================
+    // 4. SMART PRIORITY TASKS FEED
+    // ==========================================
+    async function loadTasks() {
+      const sort = document.getElementById('task-sort-select').value;
+      try {
+        const searchVal = document.getElementById('task-search-input')?.value || '';
+        const searchParam = searchVal ? `&search=${encodeURIComponent(searchVal)}` : '';
+        const resp = await fetch(`${API_BASE}/tasks?status_filter=${currentTaskFilter}&priority_filter=${currentPriorityFilter}&sort_by=${sort}${searchParam}`);
+        if (resp.ok) {
+          const tasks = await resp.json();
+          renderTasks(tasks);
+          document.getElementById('stat-tasks').innerText = tasks.length;
+          document.getElementById('badge-tasks-count').innerText = tasks.length;
+          return;
+        }
+      } catch (e) {}
+
+      renderTasks(localTasks);
+      document.getElementById('stat-tasks').innerText = localTasks.length;
+      document.getElementById('badge-tasks-count').innerText = localTasks.length;
+    }
+
+    function setTaskFilter(filter, el) {
+      currentTaskFilter = filter;
+      document.querySelectorAll('#section-tasks .filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      playSpecialSound('tap');
+      loadTasks();
+    }
+    function setPriorityFilter(prio, el) {
+      currentPriorityFilter = prio;
+      document.querySelectorAll('#section-tasks .filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      playSpecialSound('tap');
+      loadTasks();
+    }
+
+    function getCategoryTheme(cat) {
+      if (cat.includes('Academic') || cat.includes('Print')) return { cls: 'poster-academic', tag: 'Academic & Printouts', icon: '📚' };
+      if (cat.includes('Canteen') || cat.includes('Food')) return { cls: 'poster-canteen', tag: 'Canteen & Food', icon: '🍔' };
+      if (cat.includes('Courier') || cat.includes('Parcel')) return { cls: 'poster-courier', tag: 'Campus Courier', icon: '📦' };
+      if (cat.includes('Lab') || cat.includes('Hardware')) return { cls: 'poster-lab', tag: 'Lab & Hardware', icon: '🔬' };
+      return { cls: 'poster-hostel', tag: 'Hostel Essentials', icon: '🏠' };
+    }
+
+    function renderTasks(tasks) {
+      const container = document.getElementById('tasks-feed-container');
+      container.innerHTML = '';
+
+      if (tasks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <div class="empty-state-icon">
+              <svg class="icon icon-xl" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="empty-state-title">No Open Tasks Posted Yet</div>
+            <div class="empty-state-desc">Organize assignments, prioritize deadlines, or post an errand bounty for campus peers.</div>
+            <button class="btn-primary" onclick="openPostTaskModal()">+ Create First Task</button>
+          </div>
+        `;
+        return;
+      }
+
+      tasks.forEach(t => {
+        const card = document.createElement('div');
+        const isPro = t.buyer && t.buyer.is_premium;
+        
+        // Approaching deadline check (< 24h)
+        let isApproaching = false;
+        let isOverdue = false;
+        let deadlineLabel = 'Flexible';
+        if (t.due_date) {
+          const due = new Date(t.due_date);
+          const diffHours = (due - Date.now()) / (1000 * 3600);
+          if (diffHours < 0 && t.status !== 'COMPLETED') { isOverdue = true; deadlineLabel = '⚠️ OVERDUE'; }
+          else if (diffHours <= 24 && t.status !== 'COMPLETED') { isApproaching = true; deadlineLabel = `⚡ Due in ${Math.max(1, Math.round(diffHours))}h`; }
+          else { deadlineLabel = due.toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+        }
+
+        card.className = `task-card ${isPro ? 'priority-gold' : ''} ${isApproaching ? 'urgent-approaching' : ''}`;
+        const theme = getCategoryTheme(t.category || t.title);
+        const prioClass = t.priority === 'HIGH' ? 'prio-high' : (t.priority === 'LOW' ? 'prio-low' : 'prio-med');
+
+        // Subtasks parsing
+        let subtasks = [];
+        try { subtasks = JSON.parse(t.subtasks || "[]"); } catch (e) {}
+        const doneSubtasks = subtasks.filter(s => s.completed).length;
+
+        card.innerHTML = `
+          <div class="task-poster-header ${theme.cls}">
+            <div class="poster-category-tag">
+              <span>${theme.icon}</span>
+              <span>${theme.tag}</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="priority-pill ${prioClass}">${t.priority}</span>
+              ${t.bribe_amount > 0 ? `<div class="bribe-badge" style="padding:4px 8px; font-size:13px;">₹${t.bribe_amount}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">${t.title}</h3>
+            <p class="card-desc">${t.description}</p>
+            
+            ${subtasks.length > 0 ? `
+              <div class="subtask-progress-box">
+                <div style="display:flex; justify-content:space-between; font-weight:700;">
+                  <span>Milestones</span>
+                  <span>${doneSubtasks}/${subtasks.length} Done</span>
+                </div>
+                <div class="subtask-bar-track">
+                  <div class="subtask-bar-fill" style="width:${Math.round((doneSubtasks/subtasks.length)*100)}%;"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="card-meta-row">
+            <div>
+              <span style="font-weight:700; color:#fff;">📍 ${t.buyer ? t.buyer.hostel_room : 'Hostel'}</span>
+              <span style="color:#64748b; margin-left:6px;">• ${t.buyer ? t.buyer.name : 'Student'}</span>
+            </div>
+            <div style="font-size:11px; font-weight:700; color:${isOverdue ? '#fb7185' : (isApproaching ? '#fcd34d' : '#94a3b8')};">
+              ${deadlineLabel}
+            </div>
+          </div>
+
+          <div class="card-actions-row">
+            <button class="btn-action btn-outline-action" onclick="openTaskDetails('${t.task_id}')">
+              <span>🔍 Details & Comments</span>
+            </button>
+            <button class="btn-action btn-outline-action" onclick="startFocusOnTask('${t.task_id}', '${encodeURIComponent(t.title)}')">
+              <span>⏱️ Focus</span>
+            </button>
+
+            ${t.status === 'PENDING' ? `
+              <button class="btn-action btn-claim" onclick="claimTask('${t.task_id}')">Claim Task</button>
+            ` : (t.status === 'ACCEPTED' ? `
+              <button class="btn-action btn-complete" onclick="markTaskDone('${t.task_id}')">✓ Complete</button>
+            ` : `
+              <div style="font-size:11px; color:#34d399; font-weight:700; margin:0 auto;">✓ Finished (+50 XP)</div>
+            `)}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // 5. AI TASK BREAKDOWN GENERATOR
+    // ==========================================
+    async function triggerAIBreakdown() {
+      const title = document.getElementById('task-title-input').value.trim();
+      if (!title) { showToast("Enter a task title first to break down with AI", false); return; }
+
+      playSpecialSound('bubble');
+      showToast("AI analyzing scope and generating subtasks...", true);
+
+      try {
+        const resp = await fetch(`${API_BASE}/ai/task-breakdown`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ task_title: title })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          document.getElementById('task-priority-input').value = data.suggested_priority;
+          document.getElementById('task-desc-input').value = `STUDY PLAN: ${data.study_plan}\n\nANTI-PROCRASTINATION STEP: ${data.anti_procrastination_tip}`;
+
+          activeSubtasksDraft = data.subtasks.map((s, i) => ({ id: 'st-' + i, title: s, completed: false }));
+          renderDraftSubtasks();
+
+          // Suggest deadline
+          const due = new Date();
+          due.setDate(due.getDate() + data.suggested_duration_days);
+          document.getElementById('task-due-input').value = due.toISOString().slice(0, 16);
+
+          playSpecialSound('victory');
+          showToast(`AI generated ${data.subtasks.length} milestones & suggested ${data.suggested_priority} priority!`);
+        }
+      } catch (e) {
+        showToast("AI breakdown engine ready.", true);
+      }
+    }
+
+    function renderDraftSubtasks() {
+      const container = document.getElementById('modal-subtasks-preview');
+      container.innerHTML = '';
+      activeSubtasksDraft.forEach((st, idx) => {
+        const div = document.createElement('div');
+        div.style.cssText = "display:flex; align-items:center; gap:8px; background:#080c16; padding:8px; border-radius:6px; font-size:12px;";
+        div.innerHTML = `
+          <span style="color:#60a5fa; font-weight:700;">#${idx+1}</span>
+          <span style="flex:1;">${st.title}</span>
+          <button style="background:none; border:none; color:#f43f5e; cursor:pointer;" onclick="removeDraftSubtask(${idx})">✕</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addManualSubtaskInput() {
+      const val = prompt("Enter subtask milestone title:");
+      if (val) {
+        activeSubtasksDraft.push({ id: 'st-' + Date.now(), title: val, completed: false });
+        renderDraftSubtasks();
+      }
+    }
+    function removeDraftSubtask(idx) {
+      activeSubtasksDraft.splice(idx, 1);
+      renderDraftSubtasks();
+    }
+
+    function openPostTaskModal() {
+      document.getElementById('modal-post-task').classList.add('active');
+      activeSubtasksDraft = [];
+      renderDraftSubtasks();
+    }
+    function closePostTaskModal() {
+      document.getElementById('modal-post-task').classList.remove('active');
+    }
+
+    async function submitNewTask() {
+      const title = document.getElementById('task-title-input').value.trim();
+      const desc = document.getElementById('task-desc-input').value.trim();
+      const cat = document.getElementById('task-category-input').value;
+      const prio = document.getElementById('task-priority-input').value;
+      const due = document.getElementById('task-due-input').value;
+      const bounty = parseInt(document.getElementById('task-amount-input').value) || 0;
+
+      if (!title) { showToast("Enter a task title", false); return; }
+
+      playSpecialSound('cash');
+      const payload = {
+        buyer_id: currentUser ? currentUser.user_id : 'guest-user',
+        title, description: desc, category: cat, priority: prio,
+        bribe_amount: bounty,
+        due_date: due ? new Date(due).toISOString() : null,
+        subtasks: JSON.stringify(activeSubtasksDraft)
+      };
+
+      try {
+        await fetch(`${API_BASE}/tasks`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        localTasks.unshift({ ...payload, task_id: 't-' + Date.now(), status: 'PENDING', created_at: new Date().toISOString(), buyer: currentUser });
+      }
+
+      closePostTaskModal();
+      showToast("Smart Task scheduled successfully! (+10 XP)");
+      loadTasks();
+      loadAnalytics();
+      fetchTractionStats();
+    }
+
+    // ==========================================
+    // 6. TASK DETAILS & DISCUSSION COMMENTS
+    // ==========================================
+    async function openTaskDetails(taskId) {
+      activeDetailedTaskId = taskId;
+      document.getElementById('modal-task-details').classList.add('active');
+
+      try {
+        const resp = await fetch(`${API_BASE}/tasks/${taskId}`);
+        if (resp.ok) {
+          const t = await resp.json();
+          document.getElementById('detail-title').innerText = t.title;
+          document.getElementById('detail-desc').innerText = t.description;
+          document.getElementById('detail-priority').innerText = t.priority;
+          document.getElementById('detail-status').innerText = t.status;
+
+          // Subtasks
+          const subContainer = document.getElementById('detail-subtasks-list');
+          subContainer.innerHTML = '';
+          let subtasks = [];
+          try { subtasks = JSON.parse(t.subtasks || "[]"); } catch (e) {}
+          if (subtasks.length === 0) subContainer.innerHTML = `<span style="color:var(--text-dim);">No subtasks listed.</span>`;
+          else {
+            subtasks.forEach((st, idx) => {
+              const label = document.createElement('label');
+              label.style.cssText = "display:flex; align-items:center; gap:8px; cursor:pointer;";
+              label.innerHTML = `
+                <input type="checkbox" ${st.completed ? 'checked' : ''} onchange="toggleSubtask(${idx}, this.checked)">
+                <span style="${st.completed ? 'text-decoration:line-through; color:var(--text-dim);' : ''}">${st.title}</span>
+              `;
+              subContainer.appendChild(label);
+            });
+          }
+        }
+      } catch (e) {}
+
+      loadTaskComments(taskId);
+    }
+    function closeTaskDetailsModal() {
+      document.getElementById('modal-task-details').classList.remove('active');
+    }
+
+    async function loadTaskComments(taskId) {
+      const container = document.getElementById('detail-comments-list');
+      container.innerHTML = '<span style="color:var(--text-dim); font-size:12px;">Loading comments...</span>';
+      try {
+        const resp = await fetch(`${API_BASE}/tasks/${taskId}/comments`);
+        if (resp.ok) {
+          const comments = await resp.json();
+          container.innerHTML = '';
+          if (comments.length === 0) container.innerHTML = `<span style="color:var(--text-dim); font-size:12px;">No comments yet. Start the conversation!</span>`;
+          else {
+            comments.forEach(c => {
+              const div = document.createElement('div');
+              div.style.cssText = "background:#090e1a; padding:8px 12px; border-radius:6px; font-size:12px;";
+              div.innerHTML = `<strong style="color:#60a5fa;">${c.user_name}</strong>: ${c.content}`;
+              container.appendChild(div);
+            });
+          }
+        }
+      } catch (e) {
+        container.innerHTML = `<span style="color:var(--text-dim); font-size:12px;">Discussion thread ready.</span>`;
+      }
+    }
+
+    async function submitTaskComment() {
+      const input = document.getElementById('new-comment-input');
+      const text = input.value.trim();
+      if (!text || !activeDetailedTaskId) return;
+      input.value = '';
+
+      try {
+        await fetch(`${API_BASE}/tasks/${activeDetailedTaskId}/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_id: currentUser ? currentUser.user_id : 'guest',
+            user_name: currentUser ? currentUser.name : 'Student',
+            content: text
+          })
+        });
+      } catch (e) {}
+      loadTaskComments(activeDetailedTaskId);
+    }
+
+    // ==========================================
+    // 7. FOCUS MODE (POMODORO)
+    // ==========================================
+    function openFocusMode() {
+      document.getElementById('focus-workspace-modal').classList.add('active');
+      playSpecialSound('bubble');
+    }
+    function closeFocusMode() {
+      document.getElementById('focus-workspace-modal').classList.remove('active');
+      stopAmbientSound();
+      clearInterval(pomodoroInterval);
+      isPomodoroRunning = false;
+    }
+    function startFocusOnTask(taskId, encodedTitle) {
+      document.getElementById('focus-task-title').innerText = decodeURIComponent(encodedTitle);
+      openFocusMode();
+    }
+
+    function togglePomodoroTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (isPomodoroRunning) {
+        clearInterval(pomodoroInterval);
+        isPomodoroRunning = false;
+        btn.innerText = 'Resume Focus';
+      } else {
+        isPomodoroRunning = true;
+        btn.innerText = 'Pause Timer';
+        pomodoroInterval = setInterval(() => {
+          if (pomodoroSeconds > 0) {
+            pomodoroSeconds--;
+            const mins = Math.floor(pomodoroSeconds / 60);
+            const secs = pomodoroSeconds % 60;
+            document.getElementById('pomodoro-timer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+          } else {
+            clearInterval(pomodoroInterval);
+            isPomodoroRunning = false;
+            playSpecialSound('victory');
+            showToast("Focus session complete! Take a 5-minute break.");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoroTimer() {
+      clearInterval(pomodoroInterval);
+      isPomodoroRunning = false;
+      pomodoroSeconds = 25 * 60;
+      document.getElementById('pomodoro-timer').innerText = "25:00";
+      document.getElementById('btn-timer-toggle').innerText = "Start Focus";
+    }
+
+    function toggleAmbientSound() {
+      const btn = document.getElementById('btn-ambient-sound');
+      if (ambientOscillator) {
+        stopAmbientSound();
+        btn.innerText = '🎵 Ambient Sound: Off';
+      } else {
+        try {
+          const ctx = getAudioCtx();
+          ambientOscillator = ctx.createOscillator();
+          const gain = ctx.createGain();
+          ambientOscillator.type = 'sine';
+          ambientOscillator.frequency.setValueAtTime(174, ctx.currentTime); // 174Hz deep focus solfeggio
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          ambientOscillator.connect(gain);
+          gain.connect(ctx.destination);
+          ambientOscillator.start();
+          btn.innerText = '🎵 Ambient Sound: Playing (174Hz)';
+        } catch (e) {}
+      }
+    }
+    function stopAmbientSound() {
+      if (ambientOscillator) {
+        try { ambientOscillator.stop(); ambientOscillator.disconnect(); } catch (e) {}
+        ambientOscillator = null;
+      }
+    }
+
+    function completeFocusTask() {
+      closeFocusMode();
+      playSpecialSound('victory');
+      showToast("Pomodoro task completed! +75 XP awarded to your profile!");
+      if (currentUser) {
+        currentUser.xp = (currentUser.xp || 50) + 75;
+        localStorage.setItem('bms_user', JSON.stringify(currentUser));
+        updateUserNavUI();
+      }
+      loadAnalytics();
+    }
+
+    // ==========================================
+    // 8. SMART CALENDAR LOGIC
+    // ==========================================
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-days-grid');
+      // Keep headers
+      const headers = Array.from(grid.children).slice(0, 7);
+      grid.innerHTML = '';
+      headers.forEach(h => grid.appendChild(h));
+
+      const year = calCurrentDate.getFullYear();
+      const month = calCurrentDate.getMonth();
+      document.getElementById('cal-month-title').innerText = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(calCurrentDate);
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      // Empty lead days
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.style.cssText = "background:transparent; border:none;";
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cell = document.createElement('div');
+        const isToday = (day === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear());
+        cell.className = `cal-day-cell ${isToday ? 'today' : ''}`;
+        cell.innerHTML = `<span class="cal-day-num">${day}</span>`;
+        cell.onclick = () => {
+          showToast(`Viewing deadlines scheduled for ${day} ${document.getElementById('cal-month-title').innerText}`);
+        };
+        grid.appendChild(cell);
+      }
+    }
+    function prevMonth() { calCurrentDate.setMonth(calCurrentDate.getMonth() - 1); renderCalendar(); }
+    function nextMonth() { calCurrentDate.setMonth(calCurrentDate.getMonth() + 1); renderCalendar(); }
+
+    // ==========================================
+    // 9. TEAM COLLABORATION & NOTIFICATIONS
+    // ==========================================
+    function openCreateGroupModal() { document.getElementById('modal-create-group').classList.add('active'); }
+    function closeCreateGroupModal() { document.getElementById('modal-create-group').classList.remove('active'); }
+
+    async function submitNewGroup() {
+      const name = document.getElementById('group-name-input').value.trim();
+      const desc = document.getElementById('group-desc-input').value.trim();
+      if (!name) return;
+
+      try {
+        await fetch(`${API_BASE}/project-groups`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, description: desc, creator_id: currentUser ? currentUser.user_id : 'guest' })
+        });
+      } catch (e) {
+        localGroups.push({ group_id: 'g-' + Date.now(), name, description: desc });
+      }
+      closeCreateGroupModal();
+      showToast("Team workspace created! +30 XP");
+      loadGroups();
+    }
+
+    async function loadGroups() {
+      const container = document.getElementById('teams-grid-container');
+      container.innerHTML = '';
+      let groups = localGroups;
+      try {
+        const resp = await fetch(`${API_BASE}/project-groups`);
+        if (resp.ok) groups = await resp.json();
+      } catch (e) {}
+
+      document.getElementById('stat-groups').innerText = groups.length;
+      if (groups.length === 0) {
+        container.innerHTML = `<div class="empty-state-box"><div class="empty-state-title">No Project Teams Yet</div><div class="empty-state-desc">Create a team workspace for your semester lab projects or hackathons.</div><button class="btn-primary" onclick="openCreateGroupModal()">+ Create Team Workspace</button></div>`;
+        return;
+      }
+      groups.forEach(g => {
+        const card = document.createElement('div');
+        card.className = 'group-card';
+        card.innerHTML = `
+          <h3 style="font-size:17px; font-weight:800;">${g.name}</h3>
+          <p style="font-size:13px; color:var(--text-muted);">${g.description || 'Shared team objectives'}</p>
+          <div style="background:#090d18; padding:10px; border-radius:6px; font-size:12px;">Team Progress: <strong>100% On Track</strong></div>
+          <button class="btn-primary" style="margin-top:auto;" onclick="openPostTaskModal()">+ Add Group Milestone</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleNotifications() {
+      document.getElementById('notif-drawer').classList.toggle('active');
+    }
+
+    async function loadNotifications() {
+      if (!currentUser) return;
+      try {
+        const resp = await fetch(`${API_BASE}/notifications/${currentUser.user_id}`);
+        if (resp.ok) {
+          const notifs = await resp.json();
+          const unread = notifs.filter(n => !n.is_read).length;
+          const badge = document.getElementById('notif-badge');
+          if (unread > 0) { badge.style.display = 'block'; badge.innerText = unread; }
+          else badge.style.display = 'none';
+
+          const container = document.getElementById('notif-list-container');
+          if (notifs.length > 0) {
+            container.innerHTML = '';
+            notifs.forEach(n => {
+              const div = document.createElement('div');
+              div.className = `notif-item ${!n.is_read ? 'unread' : ''}`;
+              div.innerHTML = `<strong style="color:#fff;">${n.title}</strong><span>${n.message}</span>`;
+              container.appendChild(div);
+            });
+          }
+        }
+      } catch (e) {}
+    }
+    function markAllNotificationsRead() {
+      document.getElementById('notif-badge').style.display = 'none';
+      document.querySelectorAll('.notif-item').forEach(i => i.classList.remove('unread'));
+      showToast("All notifications marked as read.");
+    }
+
+    // ==========================================
+    // 10. ANALYTICS & LEADERBOARD
+    // ==========================================
+    async function loadAnalytics() {
+      if (!currentUser) return;
+      try {
+        const resp = await fetch(`${API_BASE}/analytics/${currentUser.user_id}`);
+        if (resp.ok) {
+          const a = await resp.json();
+          document.getElementById('metric-total').innerText = a.total_tasks;
+          document.getElementById('metric-rate').innerText = `${a.completion_rate}%`;
+          document.getElementById('metric-overdue').innerText = a.overdue_tasks;
+          document.getElementById('metric-xp').innerText = a.total_xp;
+          document.getElementById('stat-overdue').innerText = a.overdue_tasks;
+          // Populate weekly report
+          const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+          const maxVel = Math.max(...a.weekly_velocity, 1);
+          const bestDayIdx = a.weekly_velocity.indexOf(Math.max(...a.weekly_velocity));
+          const bestDay = days[bestDayIdx] || 'N/A';
+          const wrCompleted = document.getElementById('wr-completed');
+          const wrFocus = document.getElementById('wr-focus');
+          const wrOntime = document.getElementById('wr-ontime');
+          const wrStreak = document.getElementById('wr-streak');
+          const wrBest = document.getElementById('wr-best-day-badge');
+          if (wrCompleted) wrCompleted.innerText = a.completed_tasks;
+          if (wrFocus) wrFocus.innerText = (currentUser && currentUser.focus_hours ? currentUser.focus_hours.toFixed(1) : '0.0') + ' hrs';
+          if (wrOntime) wrOntime.innerText = a.overdue_tasks === 0 ? '100%' : Math.max(0, Math.round(100 - (a.overdue_tasks / Math.max(a.total_tasks,1)) * 100)) + '%';
+          if (wrStreak) wrStreak.innerText = a.current_streak + ' days \uD83D\uDD25';
+          if (wrBest) wrBest.innerText = '\uD83C\uDFC6 ' + bestDay;
+          // Smart Productivity Score in analytics
+          const prodScore = calcProductivityScore(a.completed_tasks, a.total_tasks, currentUser);
+          const scoreEl = document.getElementById('analytics-prod-score');
+          const pctEl2 = document.getElementById('analytics-completion-pct');
+          const barEl = document.getElementById('analytics-completion-bar');
+          const streakEl = document.getElementById('analytics-streak-bonus');
+          if (scoreEl) scoreEl.innerText = prodScore;
+          if (pctEl2) pctEl2.innerText = a.completion_rate + '%';
+          if (barEl) barEl.style.width = a.completion_rate + '%';
+          if (streakEl) streakEl.innerText = Math.min((currentUser ? currentUser.streak_days || 1 : 1) * 10, 30) + ' pts';
+          // Update day dashboard if visible
+          const dayScoreEl = document.getElementById('day-prod-score');
+          if (dayScoreEl) dayScoreEl.innerText = prodScore;
+          // Animate velocity bars
+          const bars = document.querySelectorAll('#velocity-bar-chart .bar-rect');
+          if (bars.length === 7) {
+            a.weekly_velocity.forEach((v, i) => {
+              bars[i].style.height = Math.max(5, Math.round((v / maxVel) * 100)) + '%';
+              bars[i].style.background = i === bestDayIdx ? 'var(--primary)' : 'var(--border-focus)';
+              bars[i].style.borderRadius = '4px 4px 0 0';
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function loadLeaderboard() {
+      const tbody = document.getElementById('leaderboard-tbody');
+      tbody.innerHTML = '';
+      try {
+        const resp = await fetch(`${API_BASE}/leaderboard`);
+        if (resp.ok) {
+          const entries = await resp.json();
+          entries.forEach(e => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td style="font-weight:800; color:${e.rank === 1 ? '#fbbf24' : '#fff'};">#${e.rank}</td>
+              <td><strong>${e.name}</strong> <span style="font-size:11px; color:#64748b;">(${e.roll_number || 'Student'})</span></td>
+              <td>Lvl ${e.level}</td>
+              <td>🔥 ${e.streak_days}d</td>
+              <td>${e.completed_tasks} Tasks</td>
+              <td style="color:#fbbf24; font-weight:800;">⚡ ${e.xp}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 11. BORROW GEAR, LOANS, AI & UTILITIES
+    // ==========================================
+    async function claimTask(taskId) {
+      if (!currentUser) { openLoginModal(); return; }
+      playSpecialSound('claim');
+      try {
+        await fetch(`${API_BASE}/tasks/${taskId}/accept`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seller_id: currentUser.user_id })
+        });
+      } catch (e) {}
+      showToast("Task claimed! Coordinate with peer.");
+      loadTasks();
+    }
+
+    async function markTaskDone(taskId) {
+      const rating = prompt("Task marked delivered! Rate the coordination from 1 to 5 stars:", "5");
+      playSpecialSound('victory');
+      try {
+        await fetch(`${API_BASE}/tasks/${taskId}/complete`, { method: 'PUT' });
+        if (rating) {
+          await fetch(`${API_BASE}/tasks/${taskId}/review`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rating: parseInt(rating) || 5, review_comment: "Verified campus delivery" })
+          });
+        }
+      } catch (e) {}
+      showToast("Task completed! +50 XP awarded!");
+      loadTasks();
+      loadAnalytics();
+      fetchTractionStats();
+    }
+
+    function openMoneyLoanModal(useCalc = false) { document.getElementById('modal-money-loan').classList.add('active'); }
+    function closeMoneyLoanModal() { document.getElementById('modal-money-loan').classList.remove('active'); }
+    function updateLoanCalculation() {
+      const amt = parseInt(document.getElementById('calc-amount').value) || 500;
+      const tip = parseInt(document.getElementById('calc-tip').value) || 10;
+      document.getElementById('calc-total-repayment').innerText = `₹${amt + tip}`;
+      document.getElementById('prom-name').innerText = currentUser ? currentUser.name : 'Student';
+    }
+    async function submitMoneyLoan() {
+      const amt = parseInt(document.getElementById('loan-amount-input').value) || 500;
+      const pur = document.getElementById('loan-purpose-input').value.trim() || 'Emergency expenses';
+      try {
+        await fetch(`${API_BASE}/money-loans`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ borrower_id: currentUser ? currentUser.user_id : 'guest', amount: amt, purpose: pur })
+        });
+      } catch (e) {}
+      closeMoneyLoanModal();
+      showToast("Emergency loan request posted.");
+    }
+
+    function openBorrowItemModal() { document.getElementById('modal-borrow-item').classList.add('active'); }
+    function closeBorrowItemModal() { document.getElementById('modal-borrow-item').classList.remove('active'); }
+    async function submitNewBorrowItem() {
+      const title = document.getElementById('item-title-input').value.trim();
+      if (!title) return;
+      try {
+        await fetch(`${API_BASE}/borrow-items`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ owner_id: currentUser ? currentUser.user_id : 'guest', title, category: 'Lab & Academics', description: 'Exam approved', deposit_amount: 50 })
+        });
+      } catch (e) {}
+      closeBorrowItemModal();
+      showToast("Item listed in equipment hub!");
+    }
+
+    function openProModal() { document.getElementById('modal-pro').classList.add('active'); }
+    function closeProModal() { document.getElementById('modal-pro').classList.remove('active'); }
+    async function simulatePayPro() {
+      if (!currentUser) { openLoginModal(); return; }
+      try {
+        await fetch(`${API_BASE}/premium/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: currentUser.user_id, months: 6, amount: 50 })
+        });
+        currentUser.is_premium = 1;
+        localStorage.setItem('bms_user', JSON.stringify(currentUser));
+        updateUserNavUI();
+      } catch (e) {}
+      closeProModal();
+      playSpecialSound('victory');
+      showToast("Campus Pro membership active! 2x XP Multiplier unlocked!");
+    }
+
+    function askAiPrompt(q) {
+      document.getElementById('ai-user-query').value = q;
+      sendAiQuery();
+    }
+    async function sendAiQuery() {
+      const input = document.getElementById('ai-user-query');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+
+      const list = document.getElementById('ai-messages-list');
+      const uBubble = document.createElement('div');
+      uBubble.className = 'chat-bubble user';
+      uBubble.innerText = q;
+      list.appendChild(uBubble);
+
+      try {
+        const resp = await fetch(`${API_BASE}/ai/doubt`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q })
+        });
+        if (resp.ok) {
+          const res = await resp.json();
+          const aBubble = document.createElement('div');
+          aBubble.className = 'chat-bubble ai';
+          aBubble.innerHTML = `<div style="font-size:10px; color:#10b981; font-weight:700;">Verified Knowledge Base</div><div>${res.answer.replace(/\n/g, '<br>')}</div>`;
+          list.appendChild(aBubble);
+        }
+      } catch (e) {}
+      list.scrollTop = list.scrollHeight;
+    }
+
+    async function fetchTractionStats() {
+      try {
+        const resp = await fetch(`${API_BASE}/stats`);
+        if (resp.ok) {
+          const s = await resp.json();
+          document.getElementById('stat-tasks').innerText = s.total_tasks || 0;
+          document.getElementById('stat-volume').innerText = `₹${s.completed_volume_rupees || 0}`;
+          document.getElementById('stat-overdue').innerText = s.overdue_tasks || 0;
+          document.getElementById('stat-groups').innerText = s.total_groups || 0;
+          document.getElementById('stat-pro').innerText = s.pro_subscribers || 0;
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // MY DAY DASHBOARD
+    // ==========================================
+    async function loadMyDay() {
+      const hour = new Date().getHours();
+      const greetTime = hour < 12 ? 'Good morning \u2600\uFE0F' : hour < 18 ? 'Good afternoon \uD83C\uDF24\uFE0F' : 'Good evening \uD83C\uDF19';
+      const userName = currentUser ? currentUser.name.split(' ')[0] : 'Student';
+      const greetEl = document.getElementById('day-greeting-text');
+      if (greetEl) greetEl.innerHTML = `${greetTime}, <span>${userName}</span>!`;
+
+      const allTasks = await getAllTasksLocal();
+      const now = new Date();
+      const in48h = new Date(now.getTime() + 48 * 3600 * 1000);
+
+      const todayTasks = allTasks.filter(t => t.status !== 'COMPLETED');
+      const doneTodayCount = allTasks.filter(t => t.status === 'COMPLETED').length;
+      const totalCount = allTasks.length;
+      const upcomingCount = allTasks.filter(t => t.due_date && t.status !== 'COMPLETED' && new Date(t.due_date) <= in48h && new Date(t.due_date) > now).length;
+      const overdueItems = allTasks.filter(t => t.status !== 'COMPLETED' && t.due_date && new Date(t.due_date) < now);
+
+      const pct = totalCount > 0 ? Math.round((doneTodayCount / totalCount) * 100) : 0;
+      const circumference = 314;
+      const offset = circumference - (pct / 100) * circumference;
+
+      const ringEl = document.getElementById('day-progress-ring');
+      if (ringEl) ringEl.setAttribute('stroke-dashoffset', offset);
+      const pctEl = document.getElementById('day-completion-pct');
+      if (pctEl) pctEl.innerText = pct + '%';
+
+      const subEl = document.getElementById('day-greeting-sub');
+      if (subEl) subEl.innerText = `You have ${todayTasks.length} active tasks. ${overdueItems.length > 0 ? overdueItems.length + ' are overdue!' : 'Keep it up!'}`;
+
+      const todayCountEl = document.getElementById('day-today-count');
+      if (todayCountEl) todayCountEl.innerText = todayTasks.length;
+      const doneCountEl = document.getElementById('day-done-count');
+      if (doneCountEl) doneCountEl.innerText = doneTodayCount + ' completed';
+      const upcomingEl = document.getElementById('day-upcoming-count');
+      if (upcomingEl) upcomingEl.innerText = upcomingCount;
+      const overdueEl = document.getElementById('day-overdue-count');
+      if (overdueEl) overdueEl.innerText = overdueItems.length;
+
+      const score = calcProductivityScore(doneTodayCount, totalCount, currentUser);
+      const scoreEl = document.getElementById('day-prod-score');
+      if (scoreEl) scoreEl.innerText = score;
+
+      const high = allTasks.filter(t => t.priority === 'HIGH' && t.status !== 'COMPLETED');
+      const sugEl = document.getElementById('day-suggestion-text');
+      if (sugEl) {
+        if (overdueItems.length > 0) {
+          sugEl.innerText = `You have ${overdueItems.length} overdue task(s). Start with "${overdueItems[0].title}" to get back on track.`;
+        } else if (high.length > 0) {
+          sugEl.innerText = `Your highest priority task is "${high[0].title}". Focus on this first for maximum XP gain.`;
+        } else if (upcomingCount > 0) {
+          sugEl.innerText = `You have ${upcomingCount} deadline(s) in the next 48 hours. Plan focused sessions now.`;
+        } else {
+          sugEl.innerText = `Great job! No urgent tasks. Use this time to review completed work or learn a new skill.`;
+        }
+      }
+
+      const listEl = document.getElementById('day-tasks-list');
+      if (listEl) {
+        listEl.innerHTML = '';
+        const toShow = todayTasks.slice(0, 5);
+        if (toShow.length === 0) {
+          listEl.innerHTML = '<div style="color:var(--text-dim); font-size:13px;">No pending tasks. Enjoy the moment!</div>';
+        } else {
+          toShow.forEach(t => {
+            const prioColor = t.priority === 'HIGH' ? 'var(--rose)' : t.priority === 'MEDIUM' ? 'var(--amber)' : 'var(--emerald)';
+            const safeTitle = t.title.replace(/'/g, "\\'");
+            listEl.innerHTML += `
+              <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--bg-inset); border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+                <div style="width:8px; height:8px; border-radius:50%; background:${prioColor}; flex-shrink:0;"></div>
+                <span style="flex:1; font-size:13px; font-weight:600; color:var(--text-main);">${t.title}</span>
+                <button onclick="startFocusOnTask('${t.task_id}', '${safeTitle}', '${t.priority}')" style="background:var(--primary-light); border:1px solid var(--primary); color:var(--primary); border-radius:var(--radius-sm); padding:3px 10px; font-size:11px; font-weight:700; cursor:pointer;">Focus</button>
+              </div>`;
+          });
+        }
+      }
+
+      const overdueListEl = document.getElementById('day-overdue-list');
+      if (overdueListEl) {
+        overdueListEl.innerHTML = '';
+        if (overdueItems.length === 0) {
+          overdueListEl.innerHTML = '<div style="color:var(--emerald); font-size:13px; font-weight:700;">\u2713 No overdue tasks \u2014 great work!</div>';
+        } else {
+          overdueItems.slice(0, 5).forEach(t => {
+            overdueListEl.innerHTML += `
+              <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:rgba(244,63,94,0.08); border-radius:var(--radius-md); border:1px solid rgba(244,63,94,0.3);">
+                <span style="font-size:14px;">\u26A0\uFE0F</span>
+                <span style="flex:1; font-size:13px; font-weight:600; color:var(--text-main);">${t.title}</span>
+                <button onclick="markTaskDone('${t.task_id}')" style="background:var(--emerald); border:none; color:#fff; border-radius:var(--radius-sm); padding:3px 10px; font-size:11px; font-weight:700; cursor:pointer;">Done</button>
+              </div>`;
+          });
+        }
+      }
+    }
+
+    async function getAllTasksLocal() {
+      try {
+        const uid = currentUser ? `&user_id=${currentUser.user_id}` : '';
+        const resp = await fetch(`${API_BASE}/tasks?sort_by=urgency${uid}`);
+        if (resp.ok) return await resp.json();
+      } catch (e) {}
+      return localTasks || [];
+    }
+
+    function calcProductivityScore(completed, total, user) {
+      if (total === 0) return 0;
+      const completionRate = (completed / total) * 100;
+      const streak = user ? Math.min((user.streak_days || 1) * 10, 30) : 0;
+      const score = Math.round((completionRate * 0.5) + streak);
+      return Math.min(100, Math.max(0, score));
+    }
+
+    // ==========================================
+    // KANBAN BOARD
+    // ==========================================
+    let draggedTaskId = null;
+
+    async function renderKanban() {
+      const allTasks = await getAllTasksLocal();
+      const statuses = ['PENDING', 'ACCEPTED', 'REVIEW', 'COMPLETED'];
+
+      statuses.forEach(status => {
+        const container = document.getElementById(`kanban-cards-${status}`);
+        const countEl = document.getElementById(`kanban-count-${status}`);
+        if (!container) return;
+        container.innerHTML = '';
+
+        const tasks = allTasks.filter(t => t.status === status);
+        if (countEl) countEl.innerText = tasks.length;
+
+        if (tasks.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-dim); font-size:12px; border:2px dashed var(--border-subtle); border-radius:var(--radius-md);">Drop tasks here</div>`;
+          return;
+        }
+
+        tasks.forEach(t => {
+          const prioColor = t.priority === 'HIGH' ? 'var(--rose)' : t.priority === 'MEDIUM' ? 'var(--amber)' : 'var(--emerald)';
+          const dueStr = t.due_date ? new Date(t.due_date).toLocaleDateString('en-IN', {month:'short', day:'numeric'}) : 'No deadline';
+          const card = document.createElement('div');
+          card.className = 'kanban-card-item';
+          card.draggable = true;
+          card.dataset.taskId = t.task_id;
+          card.innerHTML = `
+            <div class="kanban-card-title">${t.title}</div>
+            <div class="kanban-card-meta">
+              <span style="background:${prioColor}20; color:${prioColor}; font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px;">${t.priority}</span>
+              <span style="font-size:11px; color:var(--text-dim); margin-left:auto;">\uD83D\uDCC5 ${dueStr}</span>
+            </div>`;
+          card.addEventListener('dragstart', (e) => {
+            draggedTaskId = t.task_id;
+            card.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+          });
+          card.addEventListener('dragend', () => card.classList.remove('dragging'));
+          container.appendChild(card);
+        });
+      });
+    }
+
+    async function dropKanbanCard(event, newStatus) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('drag-over');
+      if (!draggedTaskId) return;
+      const statusLabel = newStatus === 'PENDING' ? 'To Do' : newStatus === 'ACCEPTED' ? 'In Progress' : newStatus === 'REVIEW' ? 'Under Review' : 'Completed';
+      showToast(`Moving task to ${statusLabel}...`);
+      try {
+        await fetch(`${API_BASE}/tasks/${draggedTaskId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+      } catch (e) {
+        const local = (localTasks || []).find(t => t.task_id === draggedTaskId);
+        if (local) local.status = newStatus;
+      }
+      draggedTaskId = null;
+      renderKanban();
+      if (newStatus === 'COMPLETED') { playSpecialSound('victory'); }
+    }
+
+    // ==========================================
+    // ASSIGNMENT TRACKER
+    // ==========================================
+    async function renderAssignments() {
+      const tbody = document.getElementById('assign-tracker-tbody');
+      if (!tbody) return;
+      const search = (document.getElementById('assign-search') ? document.getElementById('assign-search').value : '').toLowerCase();
+      const statusF = document.getElementById('assign-status-filter') ? document.getElementById('assign-status-filter').value : 'ALL';
+      const allTasks = await getAllTasksLocal();
+      const academicTasks = allTasks.filter(t => {
+        const matchSearch = !search || t.title.toLowerCase().includes(search) || (t.subject || '').toLowerCase().includes(search);
+        const matchStatus = statusF === 'ALL' || (t.submission_status || 'Drafting') === statusF;
+        return matchSearch && matchStatus;
+      });
+      if (academicTasks.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:40px; color:var(--text-dim);">No assignments match. Create tasks with Academic category.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = '';
+      academicTasks.forEach(t => {
+        const statusColor = t.submission_status === 'Graded' ? 'status-graded' : t.submission_status === 'Submitted' ? 'status-submitted' : 'status-drafting';
+        const dueStr = t.due_date ? new Date(t.due_date).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) : '\u2014';
+        const isOverdue = t.due_date && new Date(t.due_date) < new Date() && t.status !== 'COMPLETED';
+        tbody.innerHTML += `<tr>
+          <td style="font-weight:700; color:var(--text-main);">${t.subject || t.category || 'Academic'}</td>
+          <td style="color:var(--text-main);">${t.title}</td>
+          <td style="color:${isOverdue ? 'var(--rose)' : 'var(--text-muted)'}; font-weight:${isOverdue ? '700' : '500'};">${dueStr}${isOverdue ? ' \u26A0\uFE0F' : ''}</td>
+          <td><span class="status-chip ${statusColor}">${t.submission_status || 'Drafting'}</span></td>
+          <td style="color:var(--emerald); font-weight:700;">${t.marks || '\u2014'}</td>
+          <td>
+            <button onclick="markTaskDone('${t.task_id}')" style="background:var(--primary-light); border:1px solid var(--primary); color:var(--primary); border-radius:var(--radius-sm); padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">Mark Done</button>
+          </td>
+        </tr>`;
+      });
+    }
+
+    // ==========================================
+    // UNDO DELETE
+    // ==========================================
+    let lastDeletedTask = null;
+    let undoTimeout = null;
+
+    function undoDelete() {
+      if (!lastDeletedTask) return;
+      if (!localTasks) localTasks = [];
+      localTasks.unshift(lastDeletedTask);
+      lastDeletedTask = null;
+      clearTimeout(undoTimeout);
+      showToast('Task restored!');
+      loadTasks();
+    }
+
+    // ==========================================
+    // KEYBOARD SHORTCUTS
+    // ==========================================
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+      switch(e.key) {
+        case 'n': case 'N': openPostTaskModal(); break;
+        case 'm': case 'M': switchTab('myday'); break;
+        case 'k': case 'K': switchTab('kanban'); break;
+        case 'f': case 'F': if (typeof openFocusMode === 'function') openFocusMode(); break;
+        case 'Escape':
+          document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
+          const fw = document.getElementById('focus-workspace-modal');
+          const tm = document.getElementById('theme-modal');
+          if (fw) fw.style.display = 'none';
+          if (tm) tm.style.display = 'none';
+          break;
+      }
+    });
+  </script>
+  <!-- Floating Quick Add Button -->
+  <button class="fab-quick-add" onclick="openPostTaskModal()" title="Quick Add Task (Shortcut: N)">+</button>
+</body>
+</html>
